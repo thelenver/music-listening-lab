@@ -1295,6 +1295,250 @@ body.opaque .banner .lessonTools :is(.link,.btn,select),body.opaque .mast nav.se
 @media(prefers-reduced-motion:reduce){.player.glass:hover:before{display:none}}
 @media(forced-colors:active){.seg button[aria-pressed=true]{outline:2px solid SelectedItem}}
 
+
+/* Put course, topic and demo controls on a single horizon. */
+.panorama{display:grid;grid-template-columns:1fr minmax(365px,38%) 1fr;align-items:center;gap:18px;min-height:clamp(148px,12vw,196px);padding-bottom:12px}
+.panorama .banner{display:contents!important}
+.panorama .heading{grid-area:1/1}
+.panorama .heading h1{font-size:clamp(2.3rem,3vw,3.18rem);margin-top:6px}
+.panorama .heading p{font-size:.78rem;letter-spacing:.03em}
+.panorama .topics.seg{grid-area:1/2;--inset:4px;--curve:80px;border-radius:80px;margin:0;background-color:#10152e70}
+.panorama .topics.seg>button,.panorama .topics.seg .lensType>span{min-height:45px;justify-content:center;padding:0}
+.panorama .topicTitle b{font-size:.97rem}
+.panorama .numeral,.panorama .topicTitle small{display:none}
+.panorama .topics .topicTitle+svg{margin:0}
+.tianshan .panorama .banner .lessonTools,.panorama .banner .lessonTools{grid-area:1/3;align-self:center;margin:0;justify-content:flex-end;gap:8px}
+.panorama .lessonTools :is(.link,.btn,select){font-size:.9rem;min-height:44px;white-space:nowrap}
+.panorama .banner .lessonTools [data-f=auto]{background:#f4f3fc;color:#1c2135}
+.panorama .lessonTools :is(.selectWrap select,.link){background-color:#14193299}
+.worktop{overflow:clip;background:#171b2b;border:1px solid #e6e9ff38;border-radius:26px;box-shadow:var(--shadow)}
+.routes{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);background:#1b2032}
+.routes button{position:relative;min-width:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 18px;padding:24px 8px;min-height:100px;color:#d1d6e6;border-radius:0;transition:background-color .18s ease}
+.routes button:focus-visible{outline-offset:-5px}
+.routes button:active{transform:none;background-color:#ffffff13}
+.routeTitle{display:inline-flex;gap:10px;align-items:center;justify-content:center;font-weight:630;font-size:1.17rem;line-height:1.5}
+.routeLine{font-size:.975rem;color:#bec5da;line-height:1.6}
+.routes button[aria-pressed=true]{background:linear-gradient(110deg,#ffdcb511,#f4c99807),#282735;color:#ffdfc6}
+.routes button[aria-pressed=true] .routeLine{color:#f6ece6}
+.routes button[aria-pressed=true]:after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:var(--tint)}
+@media(hover:hover){.routes button[aria-pressed=false]:hover{background:#ffffff0a;color:white}}
+.worktop .spread{background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:0}
+.lesson .worktop .spread>.listening{background:transparent;border-radius:0}
+.lesson .rack h2,.lesson .folioHead b{font-weight:580;font-size:1rem;color:#e1e3f2}
+.lesson .rack h2 svg,.lesson .engine:before{display:none}
+.lesson .folioHead{min-height:32px;margin-bottom:20px}
+.stepLabel{display:flex;align-items:center;gap:10px;font-size:.85rem;font-variant-numeric:tabular-nums}
+.stepLabel i{width:1px;height:11px;background:#ccd3f657}
+.lesson .book .bodyContent{gap:15px}
+.lesson .bodyContent h2{font-size:clamp(1.23rem,1.67vw,1.55rem);font-weight:595;line-height:1.48;text-wrap:pretty}
+.voice{padding:8px 0}
+.voiceHead,.voice p{display:flex;align-items:baseline;gap:16px}
+.voiceHead{align-items:center;justify-content:space-between;font-size:.88rem;color:var(--tint);font-weight:550}
+.voice .selectWrap{min-width:0;max-width:70%}
+.voiceHead select{width:100%;font-size:.91rem;background:transparent;color:var(--blue);border:0;min-height:44px;border-radius:10px;cursor:pointer;padding:0 25px 0 5px}
+.voiceHead .selectWrap svg{right:4px;color:var(--blue)}
+.voice p small{flex-shrink:0;color:var(--sub);font-size:.87rem}
+.voice p{margin:5px 0;line-height:1.6;font-size:1.07rem}
+.lesson .fold summary{font-size:.88rem;color:var(--sub);font-weight:450}
+.lesson .endBook .btn{border-radius:90px;padding-inline:21px}
+.lesson .endBook .link,.lesson .line.below .link{color:#c4cbe0}
+.lesson [data-f=contrast].link{color:var(--tint);font-weight:600}
+.lesson .player:not(.playing),.duet.teach .player:not(.playing){background:none;border-color:transparent;box-shadow:none}
+.lesson .player,.duet.teach .player{padding-inline:0}
+.lesson .deck:not(.pairs),.duet.teach .deck{gap:14px}
+.lesson .memo p{margin-top:3px}
+.lesson .book .strand{padding:0;background:none}
+.lesson .paths button{border-radius:24px}
+.lesson .paths button[aria-pressed=true]{background:#f2d5be;color:#202337;box-shadow:none}
+.contrast .parallel{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0;border-block:1px solid var(--line);padding-block:24px}
+.contrast h3{color:var(--tint);font-size:1rem;margin:0 0 8px}
+.contrast blockquote{margin:10px 0 0;line-height:1.7;color:var(--ink);font-size:1.02rem}
+.contrast>blockquote{font-size:1.28rem;font-weight:600}
+.contrast .parallel p{font-size:.93rem;color:var(--sub)}
+@media(min-width:881px){
+ .lesson .listening .deck:not(.pairs),.duet.teach .studio .deck{margin-top:32px;margin-bottom:auto}
+ .lesson .rack{margin-bottom:20px}
+ .lesson .spread>.listening .below{margin-top:24px}
+ 
+}
+@media(max-width:1170px){
+ .panorama{grid-template-columns:1fr minmax(330px,37%) auto;gap:10px}
+ .panorama .lessonTools :is(.link,.btn,select){font-size:.84rem;padding-inline:12px}
+ .panorama .heading p span{width:12px;margin-inline:6px}
+ .panorama .heading p{font-size:.72rem}
+ .routes button{gap:3px 12px}
+ .routeLine{font-size:.9rem}
+ .routeTitle{font-size:1.06rem}
+}
+@media(min-width:881px) and (max-height:810px){
+ .panorama{min-height:115px}
+ .routes button{min-height:74px;padding:12px 6px}
+ .lesson .bodyContent:has(.voice){min-height:0}
+ .lesson .book .bodyContent{gap:9px}
+ .lesson .folioHead{margin-bottom:13px}
+ .lesson .voice{padding:0}
+}
+@media(max-width:990px){
+ .panorama{grid-template-columns:1fr auto;min-height:auto;padding-block:12px 16px;gap:16px}
+ .panorama .topics.seg{grid-area:2/1/3/3}
+ .tianshan .panorama .banner .lessonTools,.panorama .banner .lessonTools{grid-area:1/2}
+ .panorama .heading h1{font-size:2.15rem}
+ .routes button{padding:14px 5px;gap:5px 12px;min-height:80px}
+}
+@media(max-width:880px){
+ .lesson .worktop .spread>.listening{border-bottom:1px solid var(--line)}
+ .lesson .worktop .spread>.book{padding:15px 18px}
+ .lesson .folioHead{margin:0 0 6px;min-height:26px;gap:6px}
+ .lesson .rack h2,.lesson .folioHead b{font-size:.91rem}
+ .lesson .worktop .listening .deck,.duet.teach .studio .deck{gap:4px}
+ .lesson .book .bodyContent{gap:9px}
+ .lesson .voice{padding:0}
+ .lesson .voice p{margin:0 0 3px;font-size:1rem}
+ .lesson .bodyContent h2{font-size:1.15rem}
+ .lesson .endBook{margin-top:9px;padding-top:9px}
+ .lesson .endBook .btn{padding-inline:13px}
+ .lesson .stepLabel{font-size:.8rem}
+}
+@media(max-width:780px){
+ .routes button{flex-direction:column;gap:3px}
+ .contrast .parallel{grid-template-columns:1fr;gap:18px;margin-block:16px;padding-block:16px}
+}
+@media(max-width:650px){
+ .panorama{gap:10px;padding-block:7px 12px}
+ .panorama .heading p{display:none}
+ .panorama .heading h1{font-size:1.75rem;letter-spacing:.04em;margin:0}
+ .panorama .topics.seg{--label-gap:2px;--inset:3px}
+ .panorama .topicTitle b{font-size:.91rem}
+ .panorama .banner .lessonTools .link,.panorama .banner .lessonTools .btn,.panorama .banner .lessonTools select{font-size:.795rem;min-height:44px}
+ .panorama .lessonTools [data-act=unitLesson] span{display:none}
+ .worktop{border-radius:20px}
+ .routes button{padding:11px 5px;min-height:76px}
+ .routeTitle{font-size:.99rem;gap:6px}
+ .routeTitle svg{width:18px;height:18px}
+ .routeLine{font-size:.8rem;line-height:1.5;text-wrap:balance}
+ .lesson .worktop .spread>.listening{padding-inline:15px}
+ .lesson .worktop .spread>.book{padding:12px 15px 15px}
+ .lesson .worktop .listening .rack small{font-size:.78rem}
+ .lesson .book .bodyContent{gap:5px}
+ .lesson .worktop .listening .deck,.duet.teach .studio .deck{gap:0}
+ .lesson .worktop .spread .listening .line.below{padding:0}
+ .lesson .fold summary{padding:6px 0;min-height:40px;display:flex;align-items:center;gap:6px}
+ .lesson .fold summary:before{content:'›';display:inline-block;font-size:1.12rem}
+ .lesson .fold[open] summary:before{transform:rotate(90deg)}
+ .lesson .endBook .link,.lesson .voiceHead select,.lesson .voiceHead{font-size:.85rem}
+}
+@media(max-width:370px){
+ .panorama .heading h1{font-size:1.42rem}
+ .panorama{column-gap:4px}
+ .panorama .lessonTools :is(.btn,.link) svg{display:none!important}
+ .panorama .banner .lessonTools .selectWrap select{padding:0 18px 0 5px}
+ .routeTitle{font-size:.94rem}
+ .routeLine{font-size:.78rem}
+ .lesson .worktop .spread>.book,.lesson .worktop .spread>.listening{padding-inline:11px}
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){body .panorama .topics.seg{background:#20263c}}
+@media(forced-colors:active){.routes button[aria-pressed=true]{outline:2px solid SelectedItem;outline-offset:-3px}}
+
+
+/* Keep both teaching approaches visible, with a single selection cue. */
+.routes{background:linear-gradient(120deg,#24293b,#1d2234)}
+.routes button{gap:5px 20px;min-height:93px}
+.routes button[aria-pressed=true]{background:linear-gradient(0deg,#f9cca010,transparent 95%)}
+.routes button[aria-pressed=true]:after{height:2px;inset-inline:12%}
+.routes button:first-child:before{content:"";position:absolute;right:0;height:42%;width:1px;top:29%;background:var(--line)}
+.routeLine{font-size:.97rem}
+.routeTitle{font-weight:650}
+.routes button[aria-pressed=true] .routeTitle:after{content:"";height:6px;width:6px;background:currentColor;border-radius:50%}
+.routes button .routeTitle:after{content:"";height:6px;width:6px}
+.panorama .banner .lessonTools .selectWrap{flex:none}
+.panorama .lessonTools .selectWrap select{width:auto;min-width:7.1em;text-align:center;text-align-last:center;padding:0 25px 0 10px;font-size:.88rem}
+.lesson .worktop .spread .below .link{font-size:.88rem;gap:7px}
+.lesson .endBook [data-f=contrast]{font-size:.95rem;gap:6px}
+.lesson .book:has(.voice) .voice{padding-block:11px}
+.lesson .bodyContent:has(.voice){min-height:0}
+.voiceHead{border-bottom:1px solid var(--line);margin-bottom:13px}
+.voice p{margin:7px 0}
+.lesson .worktop .spread .below{gap:6px}
+.lesson .worktop .spread .below [data-f=contrast]{color:var(--tint)}
+.lesson .worktop .spread:has(.voice) .below [data-f=map]{display:inline-flex}
+@media(max-width:1160px){
+ .routes button{min-height:80px;gap:3px 13px}
+ .routeLine{font-size:.9rem}
+ .lesson .worktop .spread .below .link{font-size:.8rem}
+}
+@media(max-height:810px) and (min-width:881px){.routes button{min-height:74px;padding-block:14px}.lesson .book:has(.voice) .voice{padding-block:0}}
+@media(max-width:880px){
+ .lesson .worktop .spread .below{min-height:44px;margin:0}
+ .lesson .worktop .spread:has(.voice) .folioHead{display:none}
+ .lesson .worktop .spread:has(.voice) .book{padding-top:14px}
+ .lesson .book:has(.voice) .voice{padding-block:0}
+ .lesson .voice p{margin:3px 0}
+ .lesson .voiceHead{margin:0 0 6px}
+ .lesson .bodyContent:has(.voice){gap:6px}
+ .lesson .worktop .spread>.book .endBook{margin-top:10px;padding-top:8px}
+ .lesson .worktop .spread .below .link{font-size:.82rem}
+ .lesson .worktop .spread>.book .endBook [data-f=contrast]{font-size:.88rem}
+}
+@media(max-width:650px){
+ .routes button{min-height:73px;gap:3px;padding-inline:2px}
+ .routeLine{font-size:.8rem}
+ .routes .routeTitle{gap:5px}
+ .lesson .worktop .spread .below .link{font-size:.805rem}
+ .tianshan .panorama .banner .lessonTools .selectWrap select{font-size:.825rem;min-width:7em;width:auto;padding:0 20px 0 7px}
+ .tianshan .panorama .banner .lessonTools .selectWrap{flex:none}
+ .tianshan .panorama .banner .lessonTools .btn{font-size:.82rem;flex:none;padding-inline:10px}
+ .panorama .banner .lessonTools{gap:5px}
+}
+@media(max-width:370px){
+ .panorama .heading h1{font-size:1.35rem}
+ .tianshan .panorama .banner .lessonTools .selectWrap select{font-size:.8rem;min-width:6.45em;padding:0 17px 0 5px}
+ .tianshan .panorama .banner .lessonTools .btn,.panorama .banner .lessonTools .link{font-size:.78rem;padding-inline:7px}
+ .routeLine{font-size:.755rem}
+ .routes .routeTitle{gap:3px}
+}
+@media(max-width:880px) and (max-height:825px){
+ .panorama{padding-block:1px 7px;gap:5px}
+ .lesson .worktop .spread:has(.voice) .book{padding-block:10px}
+ .lesson .book:has(.voice) .bodyContent{gap:0}
+ .lesson .voice p{margin:1px 0}
+ .lesson .worktop .spread:has(.voice) .endBook{margin-top:5px;padding-top:6px}
+ .lesson .worktop .spread:has(.voice) .voiceHead{border:0;margin:0}
+}
+@media(max-width:880px) and (max-height:760px) and (min-height:520px){
+ .lesson .book:has(.voice) .bodyContent h2{font-size:1.045rem}
+}
+@media(max-width:880px) and (max-height:810px){
+ .lesson .worktop .spread .listening:has(+.book .voice) .rack{display:flex;min-height:33px;margin:0}
+ .lesson .worktop .spread .listening:has(+.book .voice){padding-top:2px}
+}
+
+
+.lesson .worktop .spread .endBook .link[data-f=contrast]{white-space:nowrap}
+@media(max-width:880px) and (max-height:825px){
+ .lesson .worktop .spread .listening:has(+.book .voice) .rack{min-height:30px;margin:0}
+ .lesson .worktop .spread .listening:has(+.book .voice) .player{padding-block:1px}
+ .lesson .worktop .spread .listening:has(+.book .voice){padding:1px 14px 0}
+ .lesson .worktop .spread .book:has(.voice) .voice p{font-size:.95rem}
+ .panorama .topics.seg>button,.panorama .topics.seg .lensType>span{min-height:44px}
+ .lesson .worktop .spread .book:has(.voice) .bodyContent h2{font-size:1.05rem}
+ .lesson .worktop .spread .book:has(.voice) .endBook{margin-top:4px;padding-top:5px}
+}
+@media(max-width:880px) and (max-height:748px) and (min-height:501px){
+ body:is([data-view=unit],[data-view=teach]) .mast,body.large .mast{display:grid;grid-template-columns:1fr auto;gap:4px;padding-top:2px}
+ body:is([data-view=unit],[data-view=teach]) .mast nav.seg,body.large .mast nav.seg{grid-column:1/-1;grid-row:2;position:relative;inset:auto;transform:none;width:100%;--inset:3px}
+ body:is([data-view=unit],[data-view=teach]) .mast .tools,body.large .mast .tools{grid-row:1;grid-column:2}
+}
+@media(max-width:370px){
+ .lesson .worktop .spread .endBook .link[data-f=contrast] svg{display:none}
+ .panorama .banner .lessonTools .selectWrap svg{right:4px}
+}
+
+
+@media(max-width:380px) and (min-height:749px) and (max-height:790px){
+ .worktop .routes button{min-height:65px;padding-block:6px}
+ .lesson .worktop .spread>.book:has(.voice){padding-top:8px}
+}
+
 </style>
 </head>
 <body>
@@ -1896,7 +2140,7 @@ function sources(){
 function help(){
  showDlg('使用说明',`<p><b>这里是功能演示，不能用于正式研究采集。</b>所有任务都可以试用，正式题目不在本站。页面没有注册、账户、成绩排名或线上收卷。</p>
  <h3>天山之音</h3><p>教师用单元作品组织比较，先听再给资料。课堂练习与独立评价分开。单元只用教材原声。点曲名旁的播放键，手机上点“⋯”可重播或前后跳转，点击“完整录音”可听全曲。如需另选配盘，请展开“教材与录音设置”。风格辨识要结合真实表演和可靠背景。可在“记录汇总”查看多轮回答。</p><h3>听辨作答</h3><p>独立聆听，记录位置和解释。风格题先比较再看资料。四组练习可跳转、回看和导出。页面空白处按空格播放或暂停，按 M 标记，聚焦进度条后用方向键定位。用 Tab 切换控件，按回车操作按钮。右上角可进入投屏视图，按 Esc 退出。播放次数统计每次启动，包含暂停后继续。停留时间仅作界面参考。</p>
- <h3>教学策略</h3><p>先选情感比较或风格辨识，课堂中根据每次回答决定是否反馈。《在那银色的月光下》专练反馈。完整示范可连播，动手演练可选择困难、改写问题、弃用候选、重听、换材料或跳过生成。常规教学与独立换曲均不调用 AI。演练使用内置教材原声。投屏只显示学生任务，审核和回看时关闭投屏。</p><h3>人工试评</h3><p>选择本页作答或虚构例子。每项按四级规则判断，两次分别填写，再核对分歧。仅模拟同机交接。正式研究需另外独立分发去标识的材料，统一播放程序、训练评分人员、保护原始分。</p>
+ <h3>教学策略</h3><p>点“对照两班做法”可以查看同一初答下的两种教法。点顶部教学方式可切换班级，各自保留进度。先选情感比较或风格辨识，课堂中根据每次回答决定是否反馈。《在那银色的月光下》专练反馈。逐步示范可连播，动手演练可选择困难、改写问题、弃用候选、重听、换材料或跳过生成。常规教学与独立换曲均不调用 AI。演练使用内置教材原声。投屏只显示学生任务，审核和回看时关闭投屏。</p><h3>人工试评</h3><p>选择本页作答或虚构例子。每项按四级规则判断，两次分别填写，再核对分歧。仅模拟同机交接。正式研究需另外独立分发去标识的材料，统一播放程序、训练评分人员、保护原始分。</p>
  <h3>隐私与退出</h3><p>公开演示不上传作答。仅限教师版点击生成后，DeepSeek 才会收到当前虚构回答、教学任务及教材要点，再次追问还包含课堂提问和复听回应。录音和评分不发送。请在使用后关闭教师版终端窗口。输入会自动保存在本浏览器，刷新后恢复。点击记录汇总，保存并新开一轮可保留多次记录。共用设备演示结束请导出后删除全部。另选的本机音频不上传，刷新后恢复内置录音。导出的 JSON 由使用者自行保管。请勿输入任何个人信息或上传学生材料。托管站点 GitHub Pages 会记录访问 IP，详见 <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener">官方说明</a>。</p>`)
 }
 
@@ -1956,7 +2200,7 @@ function topics(index,teaching=false){
  }).join('')}</div>`
 }
 function mountainHeader(index,actions,teaching=false){
- return `<section class="banner"><div class="heading"><p>人音版　七年级下册<span></span>第五单元</p><h1>天山之音</h1></div><div class="lessonTools">${actions}</div></section>${topics(index,teaching)}`
+ return `<div class="panorama"><section class="banner"><div class="heading"><p>人音版　七年级下册<span></span>第五单元</p><h1>天山之音</h1></div><div class="lessonTools">${actions}</div></section>${topics(index,teaching)}</div>`
 }
 function sourceHeading(head,context,ico='phones'){
  return `<div class="row between rack"><h2>${icon(ico,21)}${head}</h2>${context}</div>`
@@ -1986,24 +2230,79 @@ document.addEventListener('change',e=>{
  const k=e.target.dataset.pref;
  if(!k)return;
  const id=e.target.value;
- if(pendingAI){e.target.value=k==='format'?+!guided():arm;msg('请等本轮生成结束或取消生成后切换。');return}
+ if(pendingAI){e.target.value=+!guided();msg('请等本轮生成结束或取消生成后切换。');return}
  haltAuto();lessonAction(e.target,{[k]:id});
  $(`[data-pref="${k}"]`)?.focus({preventScroll:true})
 });
 
 
+// Both classes start from the same recordings. The contrast is in the support offered.
+const routeNames=['AI 生成支持','常规教学'];
+const routePlans=[
+ ['AI 拟旋律，教师核听','教师选原句，带学生打拍'],
+ ['AI 拟问题，教师核对资料','教师用教材设计问题'],
+ ['AI 拟追问，教师把关','教师根据回答直接追问']
+];
+function routeBar(x){
+ const text=routePlans[x.i];
+ return `<div class="routes" role="group" aria-label="教学方式，两班各自保留进度">
+ ${routeNames.map((name,i)=>`<button data-arm="${i}" aria-pressed="${x.group===i}" aria-label="${name}，${text[i]}">
+ <span class="routeTitle">${i?icon('book',21):'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 11v3m4-7v11m4-14v17m4-9v5m4-3v1M18 2c.5 3.5 1.4 4.4 5 5-3.6.6-4.5 1.5-5 5-.6-3.5-1.5-4.4-5-5 3.5-.6 4.4-1.5 5-5Z"/></svg>'}${name}</span>
+ <span class="routeLine">${text[i]}</span></button>`).join('')}
+ </div>`
+}
+function compareRoutes(x){
+ const i=x.i,ex=outline[i],v=guided()?x.variant:0;
+ const reference=[ex.first,ex.alt,ex.ready][v];
+ const examples=[
+  [
+   ['AI 根据“欢快”拟一段钢琴旋律，教师核听后，让学生在钢琴和原作之间来回听。','教师选出两段录音中相同的唱句，让学生跟着拍点比较。'],
+   [teachingQuestion({i,axis:'tempo'}),teachingQuestion({i,group:1})],
+   '若只说“乙更赶”，先请学生指出那一句，再说明听到了什么。'
+  ],[
+   ['AI 根据学生的疑问拟比较问题和资料卡。教师核对表演背景，删去暗示答案的内容。','教师用教材录音和相同的表演资料，自行设计比较问题。'],
+   [teachingQuestion({i}),teachingQuestion({i,group:1})],
+   '若甲只谈节奏、乙只谈乐器，就请学生按同一方面再听。'
+  ],[
+   ['AI 根据“找不到”拟一句定位提示。教师确认没有提前说出位置，再交给学生。','教师重放原句，现场给一个能帮助定位的动作。'],
+   [giveCue({i,lastNeed:'place'}),'听到你觉得有变化的地方，能轻轻点一下头吗？'],
+   '若学生已指出位置，就撤去动作提示，只问听见了什么变化。'
+  ]
+ ];
+ const other=[
+  [['AI 拟一段主题会回来的旋律。教师核听同一乐谱的两种力度，再让学生回听原作。','教师在原作中选出能前后对照的唱句，带学生打拍。'],
+   [teachingQuestion({i,axis:'fade'}),teachingQuestion({i,group:1})],
+   '能指明变化的位置后，请学生用刚听到的细节解释情感。'],
+  [['AI 按学生报出的名称拟问，教师核对背景和录音后再问。','教师选教材中的表演资料，请学生用声音解释。'],
+   [teachingQuestion({i,lastNeed:'name'}),teachingQuestion({i,group:1})],
+   '能说出两处声音后，再问这些声音怎样配合表演。'],
+  [['AI 保留学生的判断，拟一句追问。教师核对问题是否只问依据。','教师重放两次收尾，直接追问学生的依据。'],
+   [giveCue({i,lastNeed:'explain',changes:[],first:reference}),'你说乙更舍不得，哪一个声音让你这么想？'],
+   '若学生已说清声音与感受的联系，就撤去提示。']
+ ];
+ const rows=(v===1?other:examples)[i];
+ showDlg('同一句回答，两班怎么教？',`<div class="contrast">
+ <p class="small">${works[i]}　·　虚构初答示例</p>
+ <blockquote>“${reference}”</blockquote>
+ ${v===2?'':'<div class="parallel">'+routeNames.map((name,k)=>`<section><h3>${name}</h3><p>${rows[0][k]}</p><blockquote>“${rows[1][k]}”</blockquote></section>`).join('')+'</div>'}
+ ${v===2?'<h3 class="hr">两班都可以直接换曲</h3><p>初答已经给出了位置、声音和解释。教师核对后可以跳过生成与追问，让学生独立听新材料。</p>':`<h3>策略三 · 按回答调整</h3>
+ <p>${rows[2]}生成支持班可请 AI 拟一句追问，教师决定是否采用。常规班由教师直接追问。</p>`}
+ <p class="small">两班的原声、基础资料和学习任务相同。独立换曲时都不用 AI。切换教学方式会返回各班自己的进度。</p></div>`)
+}
+
 function exerciseTop(x,dem,free){
- const status=free?'独立换曲':arm?'常规教学':dem?'课前样例':teacherBridge?'DeepSeek · 教师版':'课前样例';
- const controls=modeChoice('演练方式',['完整示范','动手演练'],dem?0:1,'format')+
-  modeChoice('教学条件',['生成支持','常规教学'],arm,'arm')+
-  (dem&&x.stage!=='finish'?fbutton('auto',autoOn?pauseIcon+'停止连播':playIcon+'连播示范','sec'):link('jumpUnit',icon('music',17)+'单元录音'));
+ const controls=modeChoice('演练方式',['逐步示范','动手演练'],dem?0:1,'format')+
+  (dem&&x.stage!=='finish'?fbutton('auto',autoOn?pauseIcon+'停止':playIcon+'连播','sec'):link('jumpUnit',icon('music',17)+'单元录音'));
+ const status=free?'独立换曲':x.stage==='finish'?'课后回看':arm?'教师主导 · 不使用 AI':live(x)?'DeepSeek · 教师版':'AI 样例 · 非实时';
  return `${mountainHeader(x.i,controls,true)}
+ <div class="worktop">
+ ${routeBar(x)}
  <div class="spread">
  <section class="listening surface">
- ${sourceHeading(free?'独立聆听':x.stage==='finish'?'换曲材料':x.i===2?'在那银色的月光下':'聆听材料',`<small class="engine">${status}</small>`)}
+ ${sourceHeading(free?'独立聆听':x.stage==='finish'?'换曲材料':series(x).includes('scoreA')?'原声与钢琴':x.i===2?'在那银色的月光下':'教材原声',`<small class="engine">${status}</small>`)}
  ${free?'<p class="small soloTip">独立完成后再揭示曲目</p>':''}
  ${deckUI(x,false)}
- ${!free?`<div class="line below">${fbutton('map',icon('book',17)+'策略说明','link')}${dem&&x.stage!=='finish'?link('jumpUnit',icon('music',17)+'单元录音'):''}${fbutton('history',icon('archive',17)+'本课记录'+(x.events.length?' · '+x.events.length:''),'link')}</div>`:''}
+ ${!free?`<div class="line below">${x.stage==='hear'?fbutton('map',icon('book',17)+'备课说明','link'):fbutton('contrast',icon('book',17)+'两班对照','link')}${dem&&x.stage!=='finish'?link('jumpUnit',icon('music',17)+'单元录音'):''}${fbutton('history',icon('archive',17)+'本课记录'+(x.events.length?' · '+x.events.length:''),'link')}</div>`:''}
  ${!dem&&!teacherBridge&&!arm&&!free?teacherEntry():''}
  </section>`
 }
@@ -2263,7 +2562,7 @@ async function cloud(x){
  let timeout=false;const timer=setTimeout(()=>{timeout=true;ctrl.abort()},limit*1000);
  const tick=setInterval(()=>status.textContent='正在生成 · '+Math.ceil((performance.now()-start)/1000)+' 秒',400);
  pause();status.textContent='正在请求候选…';
- const locks=$$('.book button:not([data-f="cancel"]),.book textarea,.book input,.book select').filter(b=>!b.disabled);
+ const locks=$$('.routes button,.book button:not([data-f="cancel"]),.book textarea,.book input,.book select').filter(b=>!b.disabled);
  locks.forEach(b=>b.disabled=true);$('#cancel').hidden=false;
  try{
   const resp=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json','X-Teacher':'1'},body:JSON.stringify(data),signal:ctrl.signal});
@@ -2315,20 +2614,18 @@ function stageNote(x){
  if(x.stage==='finish'||isSolo(x)||x.stage==='hear')return '';
  const k=x.lastNeed;
  if(x.stage==='choose')return '';
- if(x.stage==='assess')return '<p class="strand">策略三 · 依据刚才的回答决定下一步</p>';
- if(x.stage==='cue'||x.stage==='revise')return '<p class="strand">策略三 · '+esc(issues[k])+'　'+(relyOnTeacher(x)||x.candidate?.model==='教师拟问'?'教师追问':'AI 拟问，教师取舍')+'</p>';
- return '<p class="strand">'+(x.i===0?'策略一 · 听辨情感表达':'策略二 · 联系声音与表演')+'</p>'
+ if(x.stage==='assess')return '';
+ if(x.stage==='cue'||x.stage==='revise')return '<p class="strand">'+esc(issues[k])+'　'+(relyOnTeacher(x)||x.candidate?.model==='教师拟问'?'教师追问':'AI 拟问，教师取舍')+'</p>';
+ return x.fallback?'<p class="strand">本轮改用教材备用任务</p>':''
 }
 function startTask(x){
  const c=cases[x.i],a=outline[x.i];
  return `<h2>${esc(a.goal)}</h2>
- ${guided()?`<div class="variants">${[...initials[x.i].map(k=>issues[k]),'已有完整解释'].map((t,i)=>fbutton('variant',t,'bare',`data-value="${i}" aria-pressed="${x.variant===i}"`)).join('')}</div>
- ${noteBox(x.i===1?'学生的疑问':'学生的个人感受',x.personal)}${noteBox(x.i===1?'初步风格判断':'对音乐表达的判断',x.first)}`:
- `<p class="fine">只填虚构回答，不输入姓名、学号或真实学生资料。</p>${inputF(x,'personal',x.i===1?'学生疑问或初步印象':'听后的个人感受','可单独保留，供观察')}${inputF(x,'first',x.i===1?'学生怎样比较两段？':'学生怎样描述音乐本身？','照录原话，允许说不清楚')}<div class="line">${fbutton('example','用一份虚构初答','link')}${fbutton('completeExample','试试已有完整解释','link')}</div>`}
- <details class="fold"><summary>教师课前准备与材料核对</summary><p>${esc(a.aim)}</p><p>${esc(c.origin)} 依据人音版七下第 ${c.ref} 页。${esc(a.evidence)}</p>
+ ${guided()?sampleAnswer(x):`<p class="fine">只填虚构回答，不输入姓名、学号或真实学生资料。</p>${inputF(x,'personal',x.i===1?'学生疑问或初步印象':'听后的个人感受','可单独保留，供观察')}${inputF(x,'first',x.i===1?'学生怎样比较两段？':'学生怎样描述音乐本身？','照录原话，允许说不清楚')}<div class="line">${fbutton('example','用一份虚构初答','link')}${fbutton('completeExample','试试已有完整解释','link')}</div>`}
+ ${guided()?'':`<details class="fold"><summary>教师课前准备与材料核对</summary><p>${esc(a.aim)}</p><p>${esc(c.origin)} 依据人音版七下第 ${c.ref} 页。${esc(a.evidence)}</p>
  ${x.i===1?`<p>仅供教师核对。${esc(c.source)} 全曲介绍需与所选片段分别核听。</p>`:''}
  <p>两班统一原声、基础资料、核心任务和反馈机会。教师先核听适合比较的位置，准备原作备用任务。独立练习不选正式测验题。</p>
- ${guided()?'':inputF(x,'fact','核听位置及可听见的特点','只记作品依据，不填个人信息')+inputF(x,'deadline','本次等待上限（秒，可选）','技术上限 40 秒','number')}</details>`
+ ${guided()?'':inputF(x,'fact','核听位置及可听见的特点','只记作品依据，不填个人信息')+inputF(x,'deadline','本次等待上限（秒，可选）','技术上限 40 秒','number')}</details>`} `
 }
 function decideScreen(x){
  const later=x.stage==='assess',options=later?laterOptions(x):initialOptions(x);
@@ -2432,9 +2729,9 @@ function currentPane(x){
 }
 function nextName(x){
  switch(x.stage){
- case 'hear':return '看初答，判断需要';
- case 'choose':case 'assess':return ['time','ready'].includes(x.need)?'撤去提示，独立换曲':timeCheck(x)?'准备针对性反馈':'准备比较任务';
- case 'prepare':return x.group?'核对教材任务':'查看课前候选';
+ case 'hear':return guided()?'查看教师判断':'判断下一步';
+ case 'choose':case 'assess':return ['time','ready'].includes(x.need)?'独立换曲':!x.need?'确认判断':timeCheck(x)?(x.group||x.need==='personal'?'教师准备追问':'拟定 AI 追问要求'):x.group?'选教材任务':x.i===1?'准备 AI 比较问题':'准备 AI 旋律';
+ case 'prepare':return x.group?'核对教材任务':x.i===1?'查看样例问题':'试听样例旋律';
  case 'audit':return '核定，组织比较';
  case 'cue':return !x.candidate?(relyOnTeacher(x)?'查看教师追问':'查看课前提示'):'采用提示，复听原作';
  case 'observe':return '保留观察，读资料';
@@ -2447,15 +2744,37 @@ function nextName(x){
 
 
 function lessonMap(){
- showDlg('三项策略怎样衔接',`<p>两条学习路径都从学生初听开始。教师依据回应选择材料，学生比较并回到原作。每一轮都可以调整、停止或撤去帮助。</p>
+ const x=trail(),a=outline[x.i],c=cases[x.i];
+ showDlg('备课说明',`<h3>${esc(works[x.i])}</h3><p>${esc(c.origin)} 依据人音版七下第 ${c.ref} 页。${esc(a.evidence)}</p>
+ ${x.i===1?`<p>${esc(c.source)} 全曲介绍需与具体选段分别核听。</p>`:''}
+ <h3 class="hr">三项策略怎样衔接</h3><p>两条学习路径都从学生初听开始。教师依据回应选择材料，学生比较并回到原作。每一轮都可以调整、停止或撤去帮助。</p>
  ${outline.map((a,i)=>`<section class="hr"><h3>${esc(cases[i].long)}</h3><p>${esc(a.aim)}</p><p>${i===0?'学生描述 → 原创候选与原作交替听 → 解释原作':i===1?'真实录音 → 同一角度比较 → 联系表演资料':'找位置 → 听细节 → 解释联系 → 撤去提示'}</p>${fbutton('jump','进入'+a.label,'link','data-value="'+i+'"')}</section>`).join('')}
  <h3 class="hr">两班保持哪些条件相同？</h3><p>两班使用同一原声、基础文化资料、课时目标与任务，均有反馈和换曲机会。常规班由教师选择资源并反馈。生成支持班还可以按需要生成材料或提示，教师审核后采用。</p><p>独立练习和正式评价分开。听辨作答与人工试评是另设的操作示范。</p>`)
 }
-function rail(x){
+function phaseHead(x,title){
+ const order={hear:0,choose:1,prepare:2,audit:2,observe:2,compare:2,assess:3,cue:3,revise:3,solo:4,explain:4,finish:5};
+ const index=order[x.stage],feedback=['assess','cue','revise'].includes(x.stage);
+ const count=feedback&&x.cycle?' · 第 '+x.cycle+' 轮':'';
+ const hint=x.stage==='hear'?'两班听同一原声':x.stage==='choose'?'两班均由教师判断':feedback?'策略三':isSolo(x)?'独立完成':x.stage==='finish'?'本课小结':x.group?'常规教学':'AI 生成支持';
  const names=['初听','判断','比较','反馈调整','独立运用','回看'];
- const index={hear:0,choose:1,prepare:2,audit:2,observe:2,compare:2,assess:3,cue:3,revise:3,solo:4,explain:4,finish:5}[x.stage];
- return `<ol class="musicSteps" aria-label="课堂进程">${names.map((n,i)=>`<li ${i===index?'aria-current="step"':''} class="${i===3?'lasting':''}">${n}</li>`).join('')}</ol>`
+ if(x.i===2)names[2]='';
+ const total=x.i===2?5:6,active=index-(x.i===2&&index>2?1:0);
+ return `<div class="folioHead"><b>${title}${count}</b>
+ <span class="stepLabel" title="${names.filter(Boolean).join(' → ')}">${hint}<i></i>${active+1} / ${total}</span></div>`
 }
+function sampleAnswer(x){
+ const labels=[...initials[x.i].map(k=>issues[k]),'已有完整解释'];
+ return `<div class="voice">
+ <div class="voiceHead">模拟初答<label class="selectWrap"><select data-sample aria-label="切换模拟初答">${labels.map((n,i)=>`<option value="${i}" ${x.variant===i?'selected':''}>${n}</option>`).join('')}</select>${icon('next',14)}</label></div>
+ <p><small>${x.i===1?'疑问':'感受'}</small><span>${esc(x.personal)}</span></p>
+ <p><small>判断</small><span>${esc(x.first)}</span></p></div>`
+}
+document.addEventListener('change',e=>{
+ const o=e.target;
+ if(!o.matches('select[data-sample]')||mode!=='teach')return;
+ haltAuto();lessonAction(o,{f:'variant',value:o.value});$('[data-sample]')?.focus({preventScroll:true})
+});
+
 function deckUI(x,cast){
  const list=series(x),pair=list.includes('scoreA');
 const markup=list.map(id=>{
@@ -2471,12 +2790,11 @@ function teacherView(cast=false){
  const stageTitle={hear:'初听与表达',choose:'教师判断',prepare:'选材与提问',audit:'教师取舍',observe:'先听声音',compare:'比较与解释',assess:'反馈调整',cue:'反馈调整',revise:'返回原作',solo:'独立运用',explain:'独立解释',finish:'回看学习过程'}[x.stage];
  return `<div class="lesson">${exerciseTop(x,dem,free)}
 
- <section class="book" id="workspace">${rail(x)}
- <div class="folioHead"><b>${stageTitle}</b><span>${x.cycle&&feedback?'第 '+x.cycle+' 轮':free?'无提示':dem?'逐步演示':'教师操作'}</span></div>
+ <section class="book" id="workspace">${phaseHead(x,stageTitle)}
  <div class="bodyContent">${stageNote(x)}${currentPane(x)}</div>
- <div class="endBook">${x.stage!=='hear'?'<div class="line">'+(dem&&undoExamples[lessonKey()]?.length&&!free?fbutton('back','上一步','link'):'')+fbutton('restart','重新开始','link')+'</div>':fbutton('map',x.i===2?'如何贯穿两课？':'反馈如何介入？','link')}
+ <div class="endBook">${x.stage!=='hear'?'<div class="line">'+(dem&&undoExamples[lessonKey()]?.length&&!free?fbutton('back','上一步','link'):'')+fbutton('restart','重新开始','link')+'</div>':fbutton('contrast',icon('book',18)+'对照两班做法','link')}
  ${fbutton('next',nextName(x)+icon('next',16),live(x)&&!relyOnTeacher(x)&&(x.stage==='prepare'||x.stage==='cue'&&!x.candidate)?'sec':'')}</div>
- </section></div></div>`
+ </section></div></div></div>`
 }
 function firstChecks(x){
  return x.first.trim()||guided()
@@ -2573,7 +2891,7 @@ function flowRows(o,add){
 function haltAuto(){
  autoToken++;concert++;clearTimeout(autoTimer);
  if(!autoOn)return;
- autoOn=false;pause();const b=$('[data-f="auto"]');if(b)b.innerHTML=playIcon+'连播示范'
+ autoOn=false;pause();const b=$('[data-f="auto"]');if(b)b.innerHTML=playIcon+'连播'
 }
 function readyToPlay(a){
  if(a.readyState>=1&&!a.waitForKey)return Promise.resolve();
@@ -2603,7 +2921,7 @@ async function autoTour(){
    const x=trail(),st=x.stage;
    if(st==='finish')break;
    if(matchMedia('(max-width:880px)').matches)$('.book')?.scrollIntoView({block:'start'});
-   const b=$('[data-f="auto"]');if(b)b.innerHTML=pauseIcon+'停止连播';
+   const b=$('[data-f="auto"]');if(b)b.innerHTML=pauseIcon+'停止';
    if(['hear','observe','compare','revise','solo'].includes(st))await seriesPlay(x,++concert,true);
    if(key!==autoToken)return;
    await new Promise(r=>{autoTimer=setTimeout(r,['hear','compare','revise','solo','observe'].includes(st)?2300:6500)});
@@ -2643,7 +2961,16 @@ function lessonAction(b,d){
  if(f==='cancel'){pendingAI?.abort();return true}
  if(pendingAI)return true;
  if(d.format!=null){showing=+d.format===0?0:-1;reshow();return true}
- if(d.arm!=null){arm=+d.arm;reshow();return true}
+ if(d.arm!=null){
+  if(arm!==+d.arm){
+   arm=+d.arm;
+   if(guided()&&x.stage==='hear'&&(!guides[lessonKey()]||guides[lessonKey()].stage==='hear'&&guides[lessonKey()].variant!==x.variant)){
+    delete undoExamples[lessonKey()];guides[lessonKey()]=newBook(x.variant)
+   }
+   reshow(false);$('[data-arm="'+arm+'"]')?.focus({preventScroll:true})}
+  return true
+ }
+ if(f==='contrast'){compareRoutes(x);return true}
  if(f==='pick'||f==='jump'){if($('#dialog').open)$('#dialog').close();teacher=+v;reshow();return true}
  if(f==='variant'){delete undoExamples[lessonKey()];guides[lessonKey()]=newBook(+v);reshow(false);return true}
  if(f==='auto'){autoTour();return true}
