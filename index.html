@@ -2018,6 +2018,90 @@ body .dbody .btn:not(.sec){color:white}
 }
 
 
+
+/* Two listening goals share a feedback strategy. */
+.strategyMap{order:1;min-width:0;container-type:inline-size;--umber:#89421d;--ochre:#b56836}
+.strategyMap .topics{display:flex;margin:0;border:0;box-shadow:none;background:none;padding:0;border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+.strategyMap .topics>button,.strategyMap .topics .lensType>span{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:64px;padding:4px 0 10px;line-height:1.4;border:0;border-radius:8px}
+.strategyMap .topics>button{color:var(--sub);background:transparent}
+.strategyMap .topics>button:hover{background:#23498c0b;color:var(--blue)}
+.strategyMap .topics .topicTitle{display:grid;justify-items:center;text-align:center;gap:4px}
+.strategyMap .topicTitle b,.strategyMap .bridge b{display:inline-flex;align-items:baseline;gap:.52em;line-height:1.4;font-size:1.1rem;font-weight:660;letter-spacing:.01em;white-space:nowrap}
+.strategyMap em{font-style:normal;font-size:.84em;font-weight:560;letter-spacing:.025em}
+.strategyMap .topics .topicTitle small{display:block;line-height:1.42;color:inherit;font-size:.86rem;font-weight:450;letter-spacing:0}
+.strategyMap .topics .lensType>span,.strategyMap .topics [aria-pressed=true]{color:var(--blue)}
+.strategyMap .topics:not(.gripped) .slider{box-shadow:none}
+.strategyMap .topics:not(.gripped) .slider:after{height:2px;inset:auto 19% 0}
+.strategyMap .topics svg{width:14px;height:14px}
+.strategyMap .joins{height:13px;position:relative}
+.strategyMap .joins:after,.strategyMap .joins:before{position:absolute;content:'';height:100%;top:0;width:1px;background:#cca486;left:25%}
+.strategyMap .joins:after{left:75%}
+.strategyMap .bridge{display:flex;align-items:center;width:100%;gap:12px;min-height:46px;color:var(--umber);padding:8px 16px;background:#f4ebe1;border:1px solid transparent;border-radius:9px;line-height:1.42;text-align:left}
+.strategyMap .bridge b{font-size:1rem}
+.strategyMap .bridge span{font-size:.86rem;font-weight:470}
+.strategyMap .bridge strong{display:flex;align-items:center;gap:3px;margin-left:auto;font-size:.86rem;font-weight:550;white-space:nowrap}
+.strategyMap .bridge.inUse,.strategyMap .bridge:hover{border-color:#c28c65;background:#fff2df}
+.strategyMap .bridge[aria-pressed=true]{background:var(--umber);color:white}
+.lesson .strategyMap + .routes{margin:16px 0 20px}
+.lesson .book .folioHead.inUse b,.lesson .folioHead.inUse .stepLabel{color:#88431d}
+.lesson .book .folioHead.inUse i{background:#d9b8a0}
+.lesson .book .folioHead{gap:5px}
+.reviewTrail{margin:6px 0;border-block:1px solid var(--line);padding:16px 0}
+.reviewTrail h3{color:#89421d;font-size:1.04rem}
+.reviewTrail ol{list-style:none;margin:0;padding:0}
+.reviewTrail li{display:flex;gap:16px;margin:12px 0 0;align-items:baseline}
+.reviewTrail small{color:var(--sub);white-space:nowrap}
+.reviewTrail p{margin:3px 0 0;overflow-wrap:anywhere}
+.reviewTrail div{min-width:0}
+@media(min-width:881px){.strategyMap{margin-top:-6px}.taskSide .strategyMap+.teacher>.stepper{margin-top:17px}}
+@media(max-width:880px){
+ .strategyMap{margin-top:9px}
+ .lesson .strategyMap + .routes{margin:10px 0 0}
+ .strategyMap .topics>button,.strategyMap .topics .lensType>span{min-height:54px;padding:2px 0 7px}
+ .strategyMap .joins{height:9px}
+}
+@container (max-width:430px){
+ .strategyMap .topicTitle b,.strategyMap .bridge b{font-size:1rem;gap:.34em}
+ .strategyMap .topics .topicTitle small,.strategyMap .bridge span,.strategyMap .bridge strong{font-size:.81rem}
+ .strategyMap .bridge{min-height:44px;gap:8px;padding:6px 10px}
+ .strategyMap .topics .topicTitle{gap:2px}
+}
+@container (max-width:345px){
+ .strategyMap .topicTitle b,.strategyMap .bridge b{font-size:.92rem}
+ .strategyMap .topics .topicTitle small,.strategyMap .bridge span,.strategyMap .bridge strong{font-size:.76rem}
+ .strategyMap .bridge{gap:5px;padding:6px}
+ .strategyMap .topics svg{position:absolute;top:1px;right:1px;width:11px}
+ .strategyMap .topics button,.strategyMap .lensType>span{position:relative}
+}
+@container (max-width:18rem){
+ .strategyMap .topicTitle b{flex-direction:column;align-items:center;gap:0}
+ .strategyMap .bridge{display:grid;grid-template-columns:1fr auto;row-gap:1px}
+ .strategyMap .bridge strong{grid-column:2;grid-row:1/3}
+}
+
+
+@media(min-width:881px){
+ .taskSide .strategyMap{order:-1}
+}
+.strategyMap b em{display:inline-flex;align-items:center;gap:.57em}
+.strategyMap b em:after{content:"";height:.85em;width:1px;background:currentColor;opacity:.48}
+@container (max-width:345px){
+ .strategyMap b em{gap:.33em}
+}
+@container (max-width:18rem){
+ .strategyMap .topicTitle em:after{display:none}
+}
+@media(max-width:560px){
+ .lesson .folio .sleeve{aspect-ratio:1000/260;background-size:100% auto;background-position:50% 43%}
+ .lesson .folio .coverTitle{top:6%}
+ .lesson .folio .coverTitle h1{margin-top:0;font-size:7.3cqw}
+ .lesson .folio .editionMeta{font-size:2.9cqw;bottom:5%}
+ .lesson .folio .bodyContent:has(.voice){gap:2px}
+ .lesson .voice p{margin:2px 0}
+ .lesson .voice .voiceHead{margin-bottom:5px}
+ .lesson .routes button{min-height:58px;padding-block:7px}
+}
+
 </style>
 </head>
 <body>
@@ -2675,12 +2759,43 @@ function showDlg(title,html){
 const courseOrder=[1,0,2];
 const courseLabels=['情感比较','风格辨识','反馈调整'];
 const works=['青春舞曲','赛乃姆 / 歌唱吧，我的库木孜','在那银色的月光下'];
+const strategyName=i=>'策略'+'一二三'[i];
 function topics(index,teaching=false){
- return `<div class="topics glass seg" role="group" aria-label="选择课堂任务，支持左右滑动">${courseLabels.map((n,i)=>{
-  const props=teaching?`data-f="pick" data-value="${i}"`:`data-unit="${courseOrder[i]}"`;
-  return `<button ${props} aria-pressed="${i===index}" aria-label="${n}，${works[i]}"><span class="numeral" aria-hidden="true">0${i+1}</span><span class="topicTitle"><b>${n}</b><small>${works[i]}</small></span>${!teaching&&units[courseOrder[i]].phase===2?icon('tick',15):''}</button>`
- }).join('')}</div>`
+ const x=teaching?trail():null;
+ const stage=teaching?x.stage:['hear','revise','finish'][units[unit].phase];
+ const focus=index===2,feedback=['choose','assess','cue','revise'].includes(stage);
+ const desc=teaching&&!x.group?['比较原作与生成片段','听作品，联系文化背景']:['比较两次演唱的情感','听作品，联系文化背景'];
+ const props=i=>teaching?`data-f="pick" data-value="${i}"`:`data-unit="${courseOrder[i]}"`;
+ const done=i=>!teaching&&units[courseOrder[i]].phase===2;
+ const state=x?.group?'常规班教师反馈':focus?'贯穿策略一、二':feedback?'正用于'+strategyName(index):['solo','explain'].includes(stage)?'已撤去提示':'贯穿策略一、二';
+ const action=focus?'专项练习':teaching?'单独演练':'单独练习';
+ return `<div class="strategyMap" role="group" aria-label="三项教学策略">
+ <div class="topics glass ${focus?'plainPair':'seg'}" role="group" aria-label="选择情感或风格任务">
+ ${[0,1].map(i=>`<button ${props(i)} aria-pressed="${i===index}" aria-label="${strategyName(i)}，${cases[i].long}，${works[i]}${done(i)?'，已完成':''}">
+ <span class="topicTitle"><b><em>${strategyName(i)}</em>${courseLabels[i]}</b><small>${desc[i]}</small></span>${done(i)?icon('tick',15):''}</button>`).join('')}
+ </div>
+ <div class="joins" aria-hidden="true"></div>
+ <button type="button" class="bridge${feedback?' inUse':''}" ${props(2)} aria-pressed="${focus}" aria-label="策略三，基于学生学习表现的反馈调整，贯穿策略一和策略二。${action}，在那银色的月光下">
+ <b><em>策略三</em>反馈调整</b><span>${state}</span><strong>${action}${focus?icon('tick',14):icon('next',15)}</strong>
+ </button></div>`
 }
+function strategyPhase(x){
+ const key=strategyName(x.i),combined=x.i<2&&['choose','assess','cue','revise'].includes(x.stage);
+ if(x.group)return isSolo(x)?'独立完成':'常规教学';
+ if(combined)return key+' ＋ 策略三';
+ if(isSolo(x))return '撤去提示';
+ return key
+}
+function strategyReview(x){
+ const decisions=x.events.filter(e=>e.what==='教师判断');
+ if(!decisions.length)return '';
+ const rows=decisions.map((e,i)=>{
+  const decision=esc(e.value),why=esc(e.why||''),reply=e.original?'<p>“'+esc(e.original)+'”</p>':'';
+  return `<li><small>${i?'再次判断':'初听判断'}</small><div>${reply}<b>${decision}</b><p>${why}</p></div></li>`
+ }).join('');
+ return `<section class="reviewTrail"><h3>${x.group?'常规教学中的教师反馈':x.i===2?'策略三如何调整反馈':'策略三如何贯穿'+strategyName(x.i)}</h3><ol>${rows}</ol></section>`
+}
+
 function albumHeader(index,actions,teaching=false){
  $('#edition').innerHTML=`<div class="editionTools">${actions}</div>`;
  return `<div class="folio">
@@ -2786,7 +2901,7 @@ function exerciseTop(x,dem,free){
  ${sourceHeading(free?'独立聆听':x.stage==='finish'?'换曲材料':series(x).includes('scoreA')?'原声与钢琴':x.i===2?'在那银色的月光下':'教材原声',`<small class="engine">${status}</small>`)}
  ${free?'<p class="small soloTip">独立完成后再揭示曲目</p>':''}
  ${deckUI(x,false)}
- ${!free?`<div class="line below">${x.stage==='hear'?fbutton('map',icon('book',17)+'备课说明','link'):fbutton('contrast',icon('book',17)+'两班对照','link')}${dem&&x.stage!=='finish'?link('jumpUnit',icon('music',17)+'单元录音'):''}${fbutton('history',icon('archive',17)+'本课记录'+(x.events.length?' · '+x.events.length:''),'link')}</div>`:''}
+ ${!free?`<div class="line below">${fbutton('map',icon('book',17)+'三项策略详解','link')}${x.stage!=='hear'?fbutton('contrast',icon('book',17)+'两班对照','link'):dem?link('jumpUnit',icon('music',17)+'单元录音'):''}${fbutton('history',icon('archive',17)+'本课记录'+(x.events.length?' · '+x.events.length:''),'link')}</div>`:''}
  ${!dem&&!teacherBridge&&!arm&&!free?teacherEntry():''}
  </section>`
 }
@@ -2905,7 +3020,7 @@ function pills(items,active,key){
 // 图 1 的两条学习路径共用反馈、复听和独立运用。第三个案例专练反馈调整。
 const commonFacts='《赛乃姆》是维吾尔族歌舞音乐。《歌唱吧，我的库木孜》是柯尔克孜族民歌，采用库木孜弹唱。';
 const outline=[
- {label:'情感比较',title:'青春舞曲',goal:'同一句歌唱了两次，你听出的心情一样吗？',aim:'区分自己的感受与音乐的表达。请学生定位同一句，听速度等特点怎样参与情感表达。',first:'两段音乐都很欢快。',self:'我听着想跟着跳。',alt:'我听到后面还是一样欢快，说不出哪里变了。',ready:'我听到开头同一句，甲的拍点隔得开，欢快里有些轻松。乙的拍点靠得更近，听着有点迫不及待。',plan:'根据“欢快”写一段可以哼唱的钢琴旋律，让开头的动机再出现。先同原作比较整体感受，再回到两版原声的同一句听拍点。',evidence:'核对教材第 52 页两段原速录音，找一处可以对照的相同唱句。',transfer:'请分别说说自己的感受和音乐表达的情感。指出一处位置，描述前后听到的声音怎样支持你的判断。'},
+ {label:'情感比较',title:'青春舞曲',goal:'同一句歌词，两次唱出的心情一样吗？',aim:'区分自己的感受与音乐的表达。请学生定位同一句，听速度等特点怎样参与情感表达。',first:'两段音乐都很欢快。',self:'我听着想跟着跳。',alt:'我听到后面还是一样欢快，说不出哪里变了。',ready:'我听到开头同一句，甲的拍点隔得开，欢快里有些轻松。乙的拍点靠得更近，听着有点迫不及待。',plan:'根据“欢快”写一段可以哼唱的钢琴旋律，让开头的动机再出现。先同原作比较整体感受，再回到两版原声的同一句听拍点。',evidence:'核对教材第 52 页两段原速录音，找一处可以对照的相同唱句。',transfer:'请分别说说自己的感受和音乐表达的情感。指出一处位置，描述前后听到的声音怎样支持你的判断。'},
  {label:'风格辨识',title:'歌舞与弹唱',goal:'这两首歌听起来有什么不同？你可以比较节奏，也可以比较伴奏。',aim:'比较真实录音中的典型特点，再联系表演形式或用途。允许同一种听法得到不同解释。',first:'听起来都挺欢快的，风格应该一样吧？',self:'我想知道欢快的两首歌是不是一个风格。',alt:'甲是维吾尔族的，乙是柯尔克孜族的。',ready:'甲有一组节奏一次次回来，能接着做舞步。乙的拨弦跟着歌声的分句走。我是听它们怎样配合表演来比较的。',plan:'先按同一方面听两首作品，拟一个不预告答案的比较问题。依据教材只写两句表演背景，留给学生自己解释。',evidence:'第 50、51 页记有歌舞与弹唱的背景。教师先定位两段中的相应乐句，核实听到的特点后再补充。',transfer:'先各写一处声音表现。读资料后，按同一方面比较两段，解释其中一项特点怎样配合表演。'},
  {label:'反馈调整',title:'在那银色的月光下',goal:'这段旋律再出现时，你听出了怎样的心情？能把那一句放给大家听吗？',aim:'用 A 段与再现段练习逐步撤去帮助。遇到定位困难先让学生指认，已有证据再追问联系。',first:'我觉得变了，但我找不到是哪里。',self:'我听得有些舍不得。',alt:'乙最后一句听来更舍不得。',ready:'两次收尾像在说同一句话。乙落在最后一个字上的时间长，像一句话还舍不得讲完。',plan:'只给一个可以完成的再听动作。不替学生说出位置、情感或变化方向。',evidence:'第 53 页，核对同一独唱的 A 段与再现段，保留学生选择的位置。',transfer:'请说出一处你听到的变化，分别描述前后音乐的情感特点，再用具体声音说明理由。'}
 ];
@@ -3119,7 +3234,7 @@ function startTask(x){
 }
 function decideScreen(x){
  const later=x.stage==='assess',options=later?laterOptions(x):initialOptions(x);
- return `<h2>${later?'再听之后，还缺哪一步？':'学生现在能说到哪一步？'}</h2>${noteBox(later?'最近一次回应':'模拟初答',lastAnswer(x))}
+ return `<h2>${later?'再听之后，还需要追问吗？':'这位学生还需要什么帮助？'}</h2>${noteBox(later?'最近一次回应':'模拟初答',lastAnswer(x))}
  <div class="paths" role="group" aria-label="教师判断">${options.map(k=>fbutton('need',issues[k],'bare',`data-value="${k}" aria-pressed="${x.need===k}"`)).join('')}</div>
  <p class="why">${esc(ways[x.need]||'先核对录音和学生原话，再决定是否需要帮助。')}</p>
  ${!guided()?inputF(x,'reason','判断依据与调整原因','可写听到的具体位置。换材料或时间到时请说明原因。'):''}
@@ -3181,13 +3296,13 @@ function practice(x){
  return `<h2>${esc(q)}</h2>${card?noteBox('作品资料',card):''}
  ${x.stage==='compare'&&!x.i&&x.ai?.bars&&!x.fallback?'<p>先听教材甲，再听钢琴 A。刚才那个词能形容这两段吗？听回甲、乙，补充你对原作的判断。钢琴 A、B 可辅助核对单一要素。</p>':''}
  ${x.stage==='compare'&&x.observed?noteBox('读资料前的观察',x.observed):''}
- ${x.stage==='revise'?`<p class="fine">第 ${x.cycle} 轮 · 回原作核对，可以坚持或修正原判断。</p>`:''}
+ ${x.stage==='revise'?noteBox('追问前的回答',lastAnswer(x)):''}
  ${alone?'<p class="fine">已撤去教学提示。独立完成后揭示曲目。本次为课堂练习，不计入前后测。</p>':''}
  ${expect(x,alone?(x.i===1&&x.stage==='solo'?'资料前的声音观察':'独立回答'):x.stage==='revise'?'复听后的修订':'学生回应',scripted(x),'保留具体位置、听到的声音和自己的解释')}
  ${!alone&&!guided()?fbutton('marktime','插入当前播放位置','link'):''}`
 }
 function changesUI(x){
- return x.changes.map((t,i)=>`<div class="exchange"><small>第 ${t.round} 轮 · ${esc(t.type)}</small><p>${esc(t.prompt)}</p><p><strong>学生</strong>　${esc(t.reply)}</p></div>`).join('')
+ return x.changes.map((t,i)=>`<div class="exchange"><small>${x.group?'常规教学':strategyName(t.stage==='revise'?2:x.i)} · 第 ${t.round} 轮 · ${esc(t.type)}</small><p>${esc(t.prompt)}</p><p><strong>学生</strong>　${esc(t.reply)}</p></div>`).join('')
 }
 function observation(x){
  return `<details class="fold"><summary>课堂观察与时间记录</summary><p class="fine">本次实际播放约 ${Math.round(x.listenMs/1000)} 秒。主动要求复听与点击播放分开记录。未观察到的数据留空。</p>
@@ -3198,7 +3313,7 @@ function summaryFlow(x){
  const c=cases[x.i],tags=labels.slice(x.i===1?3:0,x.i===1?6:3);
  return `<h2>撤去提示后，还能自己说明吗？</h2>
  <p>对照${tags.join('、')}，分别看学生能用哪些声音说明判断。</p>
- ${noteBox('初听表达',x.first)}${changesUI(x)}${x.unresolved?noteBox('尚未解决',x.unresolved):''}
+ ${noteBox('初听表达',x.first)}${changesUI(x)}${strategyReview(x)}${x.unresolved?noteBox('尚未解决',x.unresolved):''}
  ${x.preSolo?noteBox('新材料 · 读资料前',x.preSolo):''}
  ${noteBox('独立回答',x.transfer)}
  <p class="fine">${esc(c.freshInfo)} 课堂练习只呈现这次回答。教学效果需另用未练过的真实材料进行前后测，结合两班变化及人工双评判断。</p>
@@ -3228,28 +3343,28 @@ function nextName(x){
  case 'compare':case 'revise':return '依据回应再判断';
  case 'solo':return x.i===1?'保留观察，打开资料':'对照三次表达';
  case 'explain':return '对照三次表达';
- case 'finish':return ['演示风格辨识','演示反馈调整','演示情感比较'][x.i]
+ case 'finish':return ['演练策略二','策略三专项练习','演练策略一'][x.i]
  }
 }
 
 
 function lessonMap(){
  const x=trail(),a=outline[x.i],c=cases[x.i];
- showDlg('备课说明',`<h3>${esc(works[x.i])}</h3><p>${esc(c.origin)} 依据人音版七下第 ${c.ref} 页。${esc(a.evidence)}</p>
+ showDlg('三项策略怎样配合',`<p>策略一听情感，策略二辨风格。两项活动中，教师都用策略三判断学生还需要什么帮助，什么时候可以独立听新作品。</p><h3 class="hr">本次演练 · ${esc(works[x.i])}</h3><p>${esc(c.origin)} 依据人音版七下第 ${c.ref} 页。${esc(a.evidence)}</p>
  ${x.i===1?`<p>${esc(c.source)} 全曲介绍需与具体选段分别核听。</p>`:''}
- <h3 class="hr">三项策略怎样衔接</h3><p>两条学习路径都从学生初听开始。教师依据回应选择材料，学生比较并回到原作。每一轮都可以调整、停止或撤去帮助。</p>
- ${outline.map((a,i)=>`<section class="hr"><h3>${esc(cases[i].long)}</h3><p>${esc(a.aim)}</p><p>${i===0?'学生描述 → 原创候选与原作交替听 → 解释原作':i===1?'真实录音 → 同一角度比较 → 联系表演资料':'找位置 → 听细节 → 解释联系 → 撤去提示'}</p>${fbutton('jump','进入'+a.label,'link','data-value="'+i+'"')}</section>`).join('')}
+
+ ${outline.map((a,i)=>`<section class="hr"><h3>${strategyName(i)} · ${esc(cases[i].long)}</h3><p>${esc(a.aim)}</p><p>${['学生只说“两段都欢快”时，AI 根据这个描述拟写旋律。教师核听后，带全班把选中的片段和《青春舞曲》放在一起听。','学生只报出民族名称时，AI 依据两首作品的听觉线索和已核实的资料拟问题。教师选用能引导学生比较歌舞与弹唱的问题。','情感课上，学生说“更急了”，可以请他指出是哪一句。风格课上，学生只说“都欢快”，可以请他分别听听两首的伴奏。AI 拟出追问后，由教师决定采用、调整或撤去提示。'][i]}</p><p>${i===0?'学生描述 → 原创候选与原作交替听 → 解释原作':i===1?'真实录音 → 同一角度比较 → 联系表演资料':'找位置 → 听细节 → 解释联系 → 撤去提示'}</p>${fbutton('jump',i===2?'单独演练策略三':'进入'+strategyName(i),'link','data-value="'+i+'"')}</section>`).join('')}
  <h3 class="hr">两班保持哪些条件相同？</h3><p>两班使用同一原声、基础文化资料、课时目标与任务，均有反馈和换曲机会。常规班由教师选择资源并反馈。生成支持班还可以按需要生成材料或提示，教师审核后采用。</p><p>独立练习和正式评价分开。听辨作答与人工试评是另设的操作示范。</p>`)
 }
 function phaseHead(x,title){
  const order={hear:0,choose:1,prepare:2,audit:2,observe:2,compare:2,assess:3,cue:3,revise:3,solo:4,explain:4,finish:5};
  const index=order[x.stage],feedback=['assess','cue','revise'].includes(x.stage);
- const count=feedback&&x.cycle?' · 第 '+x.cycle+' 轮':'';
- const hint=x.stage==='hear'?'两班听同一原声':x.stage==='choose'?'两班均由教师判断':feedback?'策略三':isSolo(x)?'独立完成':x.stage==='finish'?'本课小结':x.group?'常规教学':'AI 生成支持';
+ const count=['cue','revise'].includes(x.stage)&&x.cycle?' · 第 '+x.cycle+' 轮':'';
+ const hint=strategyPhase(x);
  const names=['初听','判断','比较','反馈调整','独立运用','回看'];
  if(x.i===2)names[2]='';
  const total=x.i===2?5:6,active=index-(x.i===2&&index>2?1:0);
- return `<div class="folioHead"><b>${title}${count}</b>
+ return `<div class="folioHead${!x.group&&(feedback||x.stage==='choose'||x.i===2&&!isSolo(x))?' inUse':''}"><b>${title}${count}</b>
  <span class="stepLabel" title="${names.filter(Boolean).join(' → ')}">${hint}<i></i>${active+1} / ${total}</span></div>`
 }
 function sampleAnswer(x){
@@ -3277,7 +3392,7 @@ const markup=list.map(id=>{
 function teacherView(cast=false){
  const x=trail(),a=outline[x.i],dem=guided(),free=isSolo(x),feedback=isFeedback(x);
  if(cast)return `<section class="screen"><div class="row between"><h2>${free?'独立欣赏':'听一听'}</h2>${btn('exit','退出投屏',true)}</div><div class="intro"><h1>${esc(questionFor(x))}</h1></div>${deckUI(x,true)}${accessibleCard(x)?noteBox('作品资料',accessibleCard(x)):''}</section>`;
- const stageTitle={hear:'初听与表达',choose:'教师判断',prepare:'选材与提问',audit:'教师取舍',observe:'先听声音',compare:'比较与解释',assess:'反馈调整',cue:'反馈调整',revise:'返回原作',solo:'独立运用',explain:'独立解释',finish:'回看学习过程'}[x.stage];
+ const stageTitle={hear:'初听与表达',choose:'根据初答选择帮助',prepare:'选材与提问',audit:'教师取舍',observe:'先听声音',compare:'比较与解释',assess:'判断是否继续追问',cue:'调整追问',revise:'复听与修订',solo:'独立运用',explain:'独立解释',finish:'回看学习过程'}[x.stage];
  return `<div class="lesson">${exerciseTop(x,dem,free)}
 
  </div><div class="taskSide">
@@ -3973,9 +4088,9 @@ return `${albumHeader(courseOrder[unit],link('unitLesson','策略演练'+icon('o
  ${stepper(['初听','复听','对照'],n,i=>i<n,'uphase')}
  <div class="content stack">${n===0?`<h3>${c.title}</h3><p>${c.task}</p>${field('initial','我的回答',answerStarts[unit])}`:n===1?`
  ${card}<p class="preview">${esc(x.initial)}</p>
- <label class="q">复听时，学生需要什么帮助？<select id="guidance">${['找到要听的那一句','说出判断的理由','把两段放在一起听','自己试一试'].map((l,i)=>`<option value="${i}" ${i===x.gap?'selected':''}>${l}</option>`).join('')}</select></label>
+ <label class="q">策略三 · 学生复听时需要什么帮助？<select id="guidance">${['找到要听的那一句','说出判断的理由','把两段放在一起听','自己试一试'].map((l,i)=>`<option value="${i}" ${i===x.gap?'selected':''}>${l}</option>`).join('')}</select></label>
  <p class="soft" id="cue">${cue}</p>${unit===0?chart:''}${field('revision',c.ask)}`:`
- ${card}<h3>第一次听</h3><p class="preview">${esc(x.initial)}</p><small>复听提示</small><p>${esc(x.prompt)}</p><h3>再听一次</h3><p class="preview">${esc(x.revision)}</p>${field('note','教师观察','学生这次多听出了什么？还需要怎样的帮助？')}`}</div>
+ ${card}<h3>第一次听</h3><p class="preview">${esc(x.initial)}</p><small>策略三 · 复听提示</small><p>${esc(x.prompt)}</p><h3>再听一次</h3><p class="preview">${esc(x.revision)}</p>${field('note','教师观察','学生这次多听出了什么？还需要怎样的帮助？')}`}</div>
  <div class="row between actions">${n===2?btn('uback','返回修订',true):link('guide',icon('book',17)+'教师提示')}${btn('uNext',['查看作品资料','对照两次回答','下一项活动'][n]+icon('next',16))}</div></section></div></div>`
 }
 function unitNext(){
