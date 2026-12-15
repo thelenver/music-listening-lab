@@ -1546,6 +1546,32 @@ body:not(.project) #toast{bottom:calc(var(--dock-space) + 4px)}
  .mast{min-height:64px}
  .panorama{min-height:clamp(110px,9vw,158px)}
 }
+
+main{padding-bottom:22px}
+.castPrompt{max-width:36em;margin:18px auto 0;font-size:clamp(1rem,2vw,1.5rem);color:var(--ink);line-height:1.6}
+.responseArea{min-width:0}
+.responseArea.listeningAnswer{display:flex;flex-direction:column;flex:1}
+.teacher .content .responseArea>.q{margin-top:0}
+.answerMeta{min-height:24px;display:flex;align-items:center;justify-content:space-between;gap:3px;margin-top:3px}
+.answerMeta small,.answerMeta span{font-weight:450;font-size:.8rem;color:var(--sub);line-height:1.45}
+.answerMeta small{visibility:hidden}
+.responseArea:focus-within .answerMeta small{visibility:visible}
+.answerMeta span{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;color:#d0d7ed}
+#saveWarning{width:var(--w);margin:0 auto 8px;background:#463631;color:#ffe0cb;padding:10px 14px;font-size:.925rem;border-radius:10px}
+.recordTools{margin-top:22px;display:flex;align-items:baseline;justify-content:space-between;gap:8px 20px;flex-wrap:wrap}
+.recordTools p{display:flex;align-items:baseline;gap:8px}
+.recordTools svg{position:relative;top:2px}
+.recordTools details{margin-left:auto}
+.recordTools summary{font-size:.92rem;cursor:pointer;text-align:right;min-height:44px;padding-block:10px;color:var(--blue)}
+.recordTools .link{color:#ffc2ad}
+@media(max-width:650px){
+ .teacher .content .responseArea{margin-top:6px}
+ .answerMeta small,.answerMeta span{font-size:.755rem}
+ .answerMeta{min-height:20px}
+}
+
+.answerMeta span.unsaved{color:#ffcfac;font-weight:600}
+
 </style>
 </head>
 <body>
@@ -1566,13 +1592,10 @@ body:not(.project) #toast{bottom:calc(var(--dock-space) + 4px)}
  <button class="circle" id="settings" aria-label="显示设置" title="显示设置"><i data-icon="adjust"></i></button>
  <button class="circle" id="info" aria-label="使用说明" title="使用说明"><i data-icon="help"></i></button>
  </div></div>
+<div id="saveWarning" role="alert" hidden></div>
 </header>
 
 <main id="main" tabindex="-1"></main>
-<footer class="row between">
- <span><i data-icon="lock"></i>仅供演示，勿填个人信息。<button id="saved" class="link"></button></span>
- <div class="row"><button id="src"><i data-icon="music"></i>录音与出处</button><button id="clear"><i data-icon="trash"></i>清空本轮</button></div>
-</footer>
 <div id="toast" role="status" hidden></div>
 <dialog id="dialog"></dialog>
 <script>
@@ -1581,17 +1604,22 @@ const bank={"16": {"url": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishiza
 const rubric=[["描述与片段明显不符，或未作相关判断。", "部分情感词贴切，整体描述笼统。", "贴切描述主要情感特点。", "在主要情感判断基础上，描述情绪强弱或性质的差别。"], ["未辨认目标变化，或判断明显不符。", "察觉变化，位置或方向不清。", "判断主要情感变化的方向，并指出相应片段。", "定位变化，并分别描述变化前后的情感特点。"], ["解释与音响无关或明显不符。", "指出相关声音线索，与情感判断的联系不清。", "将情感判断与相符的声音线索对应。", "定位具体片段，说明声音线索如何支持情感判断。"], ["所述特点与录音明显不符。", "辨认部分特点，存在明显混淆。", "辨认任务要求的典型音乐特点。", "辨认典型特点，并指出其在录音中的具体表现。"], ["未作相关比较，或判断明显不符。", "指出局部异同，对象或依据不清。", "按同一方面指出两段音乐的主要异同。", "按同一方面比较异同，并分别指出两段录音中的对应表现。"], ["未建立联系，或解释与资料、音响明显冲突。", "复述相关背景，与声音特点的联系不清。", "将声音特点与所给资料中的表演形式或用途对应。", "结合声音特点与资料，说明音乐如何配合相应表演或用途。"]];
 
 
-const Q=[
+const previousQ=[
  ['这段音乐表达了怎样的情感？请具体描述。','哪里发生了变化？前后的情感有何不同？','你听到了什么声音特点？它怎样支持你的判断？'],
  ['甲和乙各有什么突出的音乐特点？你在哪一处听到的？','选同一个方面，比较两段音乐的异同。请各举一处说明。','任选一段，结合资料和听到的声音，说明两者有什么联系。']
 ];
 const pieces=[
  {ids:[16],name:'情感一',title:'这段音乐的情感怎样变化？'},
  {ids:[3],name:'情感二',title:'你从哪里听出了变化？'},
- {ids:[8,17],name:'风格一',title:'两段音乐的风格有何异同？',context:'甲是第 7 变奏，作曲家标注了吉格舞曲的速度。乙是第 16 变奏，以法国序曲的形式开启全曲的后半部。',ask:'选一段，说明听到的音乐特点怎样配合舞曲或开场的作用。'},
- {ids:[6,1],name:'风格二',title:'同是钢琴，演奏风格有何不同？',context:'甲是第 5 变奏，演奏者会用到双手交叉的技巧。乙是全曲开头的咏叹调，用钢琴呈现带装饰的旋律。',ask:'选一段，结合听到的声音，说明演奏方式怎样影响音乐的表现。'}
+ {ids:[8,17],name:'风格一',title:'这两段音乐给你的感觉一样吗？',context:'甲是第 7 变奏，作曲家标注了吉格舞曲的速度。乙是第 16 变奏，以法国序曲的形式开启全曲的后半部。',ask:'选一段，说明听到的音乐特点怎样配合舞曲或开场的作用。'},
+ {ids:[6,1],name:'风格二',title:'同样是钢琴，听起来有什么不同？',context:'甲是第 5 变奏，演奏者会用到双手交叉的技巧。乙是全曲开头的咏叹调，用钢琴呈现带装饰的旋律。',ask:'选一段，结合听到的声音，说明演奏方式怎样影响音乐的表现。'}
 ];
-const questions=i=>i<2?Q[0]:[...Q[1].slice(0,2),pieces[i].ask];
+const questions=i=>i<2?
+ ['这段音乐表达了怎样的心情？','你从哪里开始听出变化？前后的心情有什么不同？','哪一句最能说明你的想法？说说你在那儿听到了什么。']:
+ ['两段音乐各有哪一句让你印象最深？说说你听到了什么。','选一个你听到的特点。第一段里是怎样的？第二段里又是怎样的？',pieces[i].ask];
+function asked(w,i,j){
+ return w?.asked?.[j]||(!w?.asked&&w?.ans?.[j]?.trim()?(i<2?previousQ[0][j]:j===2?pieces[i].ask:previousQ[1][j]):questions(i)[j])
+}
 const main=document.querySelector('#main'),$=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
 const esc=x=>String(x??'').replace(/[<>&"']/g,t=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[t]));
 const fmt=n=>String(Math.floor((n||0)/60)).padStart(2,'0')+':'+String(Math.floor((n||0)%60)).padStart(2,'0');
@@ -1983,7 +2011,7 @@ function playPair(r){
  return promise
 }
 let mode='unit',at=0,teacher=0,ri=4,review=false,timer,playing=[],stamp=0,clockId,visit=0;
-const empty=()=>({ans:['','',''],fam:'',open:false,marks:[],plays:{},heard:{},elapsed:0});
+const empty=()=>({asked:[],ans:['','',''],fam:'',open:false,marks:[],plays:{},heard:{},elapsed:0});
 let work=pieces.map(empty),ratings={},demo={},files={},lessons=[];
 const names=['片段甲','片段乙'];
 const labels=['情感描述贴切性','情感变化感知','情感解释关联性','风格特点辨识','风格异同比较','文化联系理解'];
@@ -2066,7 +2094,7 @@ const cases=[
  independent:'我听得有点屏住呼吸。中间声音低下去，像停了一下，后来又舒展开来。我感到的是期待，音乐听来由收敛变得开阔。',
  look:'看回答能否把个人感受和音乐表达分开，并用同一句的拍点解释听感。'},
  {name:'风格辨识',long:'面向风格辨识与理解的作品与资料支持',title:'两首都欢快，风格就一样吗？',work:'《赛乃姆》与《歌唱吧，我的库木孜》',ref:'50–51、53',ids:['sa','sb'],fresh:['a2','v2'],job:'生成资料卡与比较问题',
- goal:'先不看曲名。选同一方面比较甲、乙，你会怎样描述它们的风格？',
+ goal:'听听两段音乐的节奏或伴奏。哪一句最能让你听出它们的不同？',
  origin:'甲为配盘 09《赛乃姆》，乙为配盘 08《歌唱吧，我的库木孜》。两首都记为 2/4 拍。',
  role:'把两页作品介绍缩成一张资料卡，再根据学生卡住的地方，把同一对录音变成不同的比较任务。',
  source:'第 51 页《赛乃姆》是维吾尔族歌舞音乐，曲中运用重复和切分节奏。第 50 页《歌唱吧，我的库木孜》是柯尔克孜族民歌，以库木孜弹唱，用拟人手法赞美乐器。',
@@ -2145,10 +2173,11 @@ function sources(){
  <p class="small">情感课前候选采用 DeepSeek 按虚构初答拟写的主题，网页编配钢琴声部并控制演奏差异。独立练习截取同单元其他乐段，边缘做短淡入淡出，保留速度和音高。完整示范的问题、资料卡和模拟反馈为预制示例。教师版实时乐谱由 DeepSeek 拟写，网页编配和演奏。钢琴使用 <a href="https://github.com/Tonejs/audio/tree/master/salamander" target="_blank" rel="noopener">Salamander Grand Piano · Alexander Holm</a> 的 Yamaha C5 采样，新编配使用同作者的 <a href="https://github.com/tambien/Piano/tree/master/audio" target="_blank" rel="noopener">多力度素材</a>，按 <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> 选取、截短、转码并移调播放。外部链接由教师自行打开。</p>`)
 }
 function help(){
- showDlg('使用说明',`<p><b>这里是功能演示，不能用于正式研究采集。</b>所有任务都可以试用，正式题目不在本站。页面没有注册、账户、成绩排名或线上收卷。</p>
+ showDlg('使用说明',`<p>这是教师演示版。请用虚构回答练习，不要填写姓名、学号或真实学生资料。这里的练习不用于正式测评。</p>
+ <div class="line">${link('sources',icon('music',17)+'录音与出处')}${link('records',icon('archive',17)+'查看记录')}</div>
  <h3>天山之音</h3><p>教师用单元作品组织比较，先听再给资料。课堂练习与独立评价分开。单元只用教材原声。点曲名旁的播放键，手机上点“⋯”可重播或前后跳转，点击“完整录音”可听全曲。如需另选配盘，请展开“教材与录音设置”。风格辨识要结合真实表演和可靠背景。可在“记录汇总”查看多轮回答。</p><h3>听辨作答</h3><p>独立聆听，记录位置和解释。风格题先比较再看资料。四组练习可跳转、回看和导出。页面空白处按空格播放或暂停，按 M 标记，聚焦进度条后用方向键定位。用 Tab 切换控件，按回车操作按钮。右上角可进入投屏视图，按 Esc 退出。播放次数统计每次启动，包含暂停后继续。停留时间仅作界面参考。</p>
  <h3>教学策略</h3><p>点“对照两班做法”可以查看同一初答下的两种教法。点顶部教学方式可切换班级，各自保留进度。先选情感比较或风格辨识，课堂中根据每次回答决定是否反馈。《在那银色的月光下》专练反馈。逐步示范可连播，动手演练可选择困难、改写问题、弃用候选、重听、换材料或跳过生成。常规教学与独立换曲均不调用 AI。演练使用内置教材原声。投屏只显示学生任务，审核和回看时关闭投屏。</p><h3>人工试评</h3><p>选择本页作答或虚构例子。每项按四级规则判断，两次分别填写，再核对分歧。仅模拟同机交接。正式研究需另外独立分发去标识的材料，统一播放程序、训练评分人员、保护原始分。</p>
- <h3>隐私与退出</h3><p>公开演示不上传作答。仅限教师版点击生成后，DeepSeek 才会收到当前虚构回答、教学任务及教材要点，再次追问还包含课堂提问和复听回应。录音和评分不发送。请在使用后关闭教师版终端窗口。输入会自动保存在本浏览器，刷新后恢复。点击记录汇总，保存并新开一轮可保留多次记录。共用设备演示结束请导出后删除全部。另选的本机音频不上传，刷新后恢复内置录音。导出的 JSON 由使用者自行保管。请勿输入任何个人信息或上传学生材料。托管站点 GitHub Pages 会记录访问 IP，详见 <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener">官方说明</a>。</p>`)
+ <h3>隐私与退出</h3><p>公开演示不上传作答。仅限教师版点击生成后，DeepSeek 才会收到当前虚构回答、教学任务及教材要点，再次追问还包含课堂提问和复听回应。录音和评分不发送。请在使用后关闭教师版终端窗口。输入会自动保存在本浏览器，刷新后恢复。在“记录”中选择“归档并新建”，即可保留本轮回答并开始下一轮。共用设备演示结束请导出后删除全部。另选的本机音频不上传，刷新后恢复内置录音。导出的 JSON 由使用者自行保管。请勿输入任何个人信息或上传学生材料。托管站点 GitHub Pages 会记录访问 IP，详见 <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener">官方说明</a>。</p>`)
 }
 
 
@@ -2315,20 +2344,22 @@ function exerciseTop(x,dem,free){
 }
 
 function recordPage(){
- const list=allData().reverse(),flat=list.flatMap(rows);
+ const list=allData().reverse().map(o=>({id:o.id,time:o.time,items:rows(o).filter(r=>r.模块!=='单元教学'||String(r.回答或记录??'').trim())})).filter(o=>o.items.length);
+ const flat=list.flatMap(o=>o.items);
  const modules=[...new Set(flat.map(r=>r.模块))];
- const controls=`<div class="row">${btn('csv',icon('export',17)+'导出全部 CSV',false,flat.length?'':'disabled')}${btn('full','完整 JSON',true,list.length?'':'disabled')}</div>`;
+ const controls=!list.length?'':`<div class="row">${btn('csv',icon('export',17)+'导出全部 CSV',false,flat.length?'':'disabled')}${btn('full','备份 JSON',true,list.length?'':'disabled')}</div>`;
  const rating=r=>r.模块==='人工试评'?`<p class="small">甲 ${esc(r.甲原分或缺失??'—')}　乙 ${esc(r.乙原分或缺失??'—')}　复核 ${esc(r.复核结果||'—')}</p>`:'';
  const round=(o,index)=>{
-  const data=rows(o);
-  return `<details class="round surface" ${!index?'open':''}><summary>${o.id===session?'当前轮':'已归档'}<time>${new Date(o.time).toLocaleString('zh-CN',{hour12:false})}</time><span>${data.length} 行</span></summary>
+  const data=o.items;
+  return `<details class="round surface" ${!index?'open':''}><summary>${o.id===session?'本轮':'已归档'}<time>${new Date(o.time).toLocaleString('zh-CN',{hour12:false})}</time><span>${data.length} 行</span></summary>
   <div class="ledger"><div class="columns"><b>教学任务</b><b>项目</b><b>回答与记录</b></div>${data.map(r=>`<div class="ledgerItem" data-module="${esc(r.模块)}"><div><small>${esc(r.模块)}</small><p>${esc(r.任务)}</p>${r.记录性质?`<small class="origin">${esc([r.记录性质,r.教学条件,r.教学轮次?"第 "+r.教学轮次+" 轮":""].filter(Boolean).join(" · "))}</small>`:""}</div><div>${esc(r.项目)}</div><div class="copy">${esc(r.回答或记录||'（空白）')}${rating(r)}</div></div>`).join('')||'<p class="small">这一轮还没有作答。</p>'}</div></details>`
  };
  return `<section class="records">
- ${titleRow('archive','记录汇总','本机共 '+list.length+' 轮演示，'+flat.length+' 行明细。空白、缺失与零分分别保留。',controls)}
- <div class="row between archiveBar">${modules.length?`<label>查看模块　<select id="filters"><option value="">全部模块</option>${modules.map(n=>`<option>${esc(n)}</option>`).join('')}</select></label>`:'<span></span>'}${btn('archive','保存并新开一轮',true,hasData?'':'disabled')}</div>
+ ${titleRow('archive','记录汇总',list.length?'共 '+list.length+' 轮，'+flat.length+' 条记录。':'在这里回看和导出回答。',controls)}
+ ${list.length?`<div class="row between archiveBar">${modules.length?`<label>查看模块　<select id="filters"><option value="">全部模块</option>${modules.map(n=>`<option>${esc(n)}</option>`).join('')}</select></label>`:'<span></span>'}${btn('archive','归档并新建',true,hasData?'':'disabled')}</div>`:''}
  ${list.map(round).join('')||`<div class="empty surface">${icon('archive',38)}<h2>还没有课堂记录</h2><p>完成单元作答或动手演练后，可以在这里按轮次查看和导出。</p><button class="btn" data-go="unit">开始单元教学${icon('next',16)}</button></div>`}
- <div class="row between caution"><p class="small">${icon('lock',16)}仅保存在当前浏览器。公开页与本机版各自保存，共用设备请先导出再清理。</p>${link('wipe','删除本机全部记录')}</div></section>`
+ <div class="recordTools"><p class="small">${icon('lock',15)}记录只保存在当前浏览器。更换设备前，请先导出。</p>
+ ${hasData||past.length?`<details><summary>管理记录</summary><div class="row">${hasData?link('clearRound','清空本轮'):''}${link('wipe','删除全部记录')}</div></details>`:''}</div></section>`
 }
 document.addEventListener('change',e=>{
  if(e.target.id!=='filters')return;
@@ -2408,10 +2439,10 @@ function answerView(){
  return `<div class="row between"><h2>听后作答</h2>${link('review',icon('checklist',17)+'核对与导出')}</div>
  ${stepper(pair?['辨认特点','比较异同','联系资料']:['情感描述','变化位置','声音依据'],idx,i=>w.ans[i].trim())}
  <div class="promptArea" id="gate" tabindex="-1">
- ${locked?`<h3>结合背景资料作答</h3><p>先听过甲、乙两段，并写下前两问的回答。不会的地方可以直接写“不会”。</p>${btn('context',icon('book')+'打开背景资料和第 3 问',true)}`:`
+ ${locked?`<h3>结合背景资料作答</h3><p>听完两段录音，回答前两问，就能打开资料。没听清的地方可以如实写下来。</p>${btn('context',icon('book')+'打开背景资料和第 3 问',true)}`:`
  ${idx===2&&p.context?`<div class="soft"><strong>背景资料</strong><p>${p.context}</p><small>已保留打开资料前的回答。</small></div>`:''}
  <label for="answer" class="ask">${esc(qs[idx]).replace(/([？。])(.{1,13})$/, '$1<span>$2</span>')}</label>
- <div class="write"><textarea id="answer" data-answer="${idx}" maxlength="1200" rows="4" placeholder="${idx===0?'用自己的话写下听到的特点…':idx===1?'可以写下时间或片段位置…':'写下你的理由…'}">${esc(w.ans[idx])}</textarea><span id="letters">${w.ans[idx].length} / 1200</span></div>`}
+ <div class="responseArea listeningAnswer"><div class="write"><textarea id="answer" data-answer="${idx}" maxlength="1200" rows="4" placeholder="${pair?['第一段里……第二段里……','我比较的是……','我选的是……'][idx]:['听起来像……','从……开始，我觉得……','我听到……所以觉得……'][idx]}">${esc(w.ans[idx])}</textarea><span id="letters">${w.ans[idx].length} / 1200</span></div>${inputHint()}</div>`}
  </div>
  <fieldset><legend>以前听过吗？</legend><div class="choice">${flags.map(f=>`<label><input type="radio" name="fam" value="${f}" ${w.fam===f?'checked':''}><span>${f}</span></label>`).join('')}</div></fieldset>
  <div class="actions row between"><span id="completion" class="small"></span><div class="row">
@@ -2426,9 +2457,9 @@ function pills(items,active,key){
 // 图 1 的两条学习路径共用反馈、复听和独立运用。第三个案例专练反馈调整。
 const commonFacts='《赛乃姆》是维吾尔族歌舞音乐。《歌唱吧，我的库木孜》是柯尔克孜族民歌，采用库木孜弹唱。';
 const outline=[
- {label:'情感比较',title:'青春舞曲',goal:'同一句歌，两次听来各表达了怎样的情感？',aim:'区分自己的感受与音乐的表达。请学生定位同一句，听速度等特点怎样参与情感表达。',first:'两段音乐都很欢快。',self:'我听着想跟着跳。',alt:'我听到后面还是一样欢快，说不出哪里变了。',ready:'我听到开头同一句，甲的拍点隔得开，欢快里有些轻松。乙的拍点靠得更近，听着有点迫不及待。',plan:'根据“欢快”写一段可以哼唱的钢琴旋律，让开头的动机再出现。先同原作比较整体感受，再回到两版原声的同一句听拍点。',evidence:'核对教材第 52 页两段原速录音，找一处可以对照的相同唱句。',transfer:'请分别说说自己的感受和音乐表达的情感。指出一处位置，描述前后听到的声音怎样支持你的判断。'},
- {label:'风格辨识',title:'歌舞与弹唱',goal:'先听两段录音。选同一方面各举一处，你会怎样描述它们？',aim:'比较真实录音中的典型特点，再联系表演形式或用途。允许同一种听法得到不同解释。',first:'听起来都挺欢快的，风格应该一样吧？',self:'我想知道欢快的两首歌是不是一个风格。',alt:'甲是维吾尔族的，乙是柯尔克孜族的。',ready:'甲有一组节奏一次次回来，能接着做舞步。乙的拨弦跟着歌声的分句走。我是听它们怎样配合表演来比较的。',plan:'先按同一方面听两首作品，拟一个不预告答案的比较问题。依据教材只写两句表演背景，留给学生自己解释。',evidence:'第 50、51 页记有歌舞与弹唱的背景。教师先定位两段中的相应乐句，核实听到的特点后再补充。',transfer:'先各写一处声音表现。读资料后，按同一方面比较两段，解释其中一项特点怎样配合表演。'},
- {label:'反馈调整',title:'在那银色的月光下',goal:'旋律再回来时，你怎样理解音乐表达的情感？请指给大家听。',aim:'用 A 段与再现段练习逐步撤去帮助。遇到定位困难先让学生指认，已有证据再追问联系。',first:'我觉得变了，但我找不到是哪里。',self:'我听得有些舍不得。',alt:'乙最后一句听来更舍不得。',ready:'两次收尾像在说同一句话。乙落在最后一个字上的时间长，像一句话还舍不得讲完。',plan:'只给一个可以完成的再听动作。不替学生说出位置、情感或变化方向。',evidence:'第 53 页，核对同一独唱的 A 段与再现段，保留学生选择的位置。',transfer:'请说出一处你听到的变化，分别描述前后音乐的情感特点，再用具体声音说明理由。'}
+ {label:'情感比较',title:'青春舞曲',goal:'同一句歌唱了两次，你听出的心情一样吗？',aim:'区分自己的感受与音乐的表达。请学生定位同一句，听速度等特点怎样参与情感表达。',first:'两段音乐都很欢快。',self:'我听着想跟着跳。',alt:'我听到后面还是一样欢快，说不出哪里变了。',ready:'我听到开头同一句，甲的拍点隔得开，欢快里有些轻松。乙的拍点靠得更近，听着有点迫不及待。',plan:'根据“欢快”写一段可以哼唱的钢琴旋律，让开头的动机再出现。先同原作比较整体感受，再回到两版原声的同一句听拍点。',evidence:'核对教材第 52 页两段原速录音，找一处可以对照的相同唱句。',transfer:'请分别说说自己的感受和音乐表达的情感。指出一处位置，描述前后听到的声音怎样支持你的判断。'},
+ {label:'风格辨识',title:'歌舞与弹唱',goal:'这两首歌听起来有什么不同？你可以比较节奏，也可以比较伴奏。',aim:'比较真实录音中的典型特点，再联系表演形式或用途。允许同一种听法得到不同解释。',first:'听起来都挺欢快的，风格应该一样吧？',self:'我想知道欢快的两首歌是不是一个风格。',alt:'甲是维吾尔族的，乙是柯尔克孜族的。',ready:'甲有一组节奏一次次回来，能接着做舞步。乙的拨弦跟着歌声的分句走。我是听它们怎样配合表演来比较的。',plan:'先按同一方面听两首作品，拟一个不预告答案的比较问题。依据教材只写两句表演背景，留给学生自己解释。',evidence:'第 50、51 页记有歌舞与弹唱的背景。教师先定位两段中的相应乐句，核实听到的特点后再补充。',transfer:'先各写一处声音表现。读资料后，按同一方面比较两段，解释其中一项特点怎样配合表演。'},
+ {label:'反馈调整',title:'在那银色的月光下',goal:'这段旋律再出现时，你听出了怎样的心情？能把那一句放给大家听吗？',aim:'用 A 段与再现段练习逐步撤去帮助。遇到定位困难先让学生指认，已有证据再追问联系。',first:'我觉得变了，但我找不到是哪里。',self:'我听得有些舍不得。',alt:'乙最后一句听来更舍不得。',ready:'两次收尾像在说同一句话。乙落在最后一个字上的时间长，像一句话还舍不得讲完。',plan:'只给一个可以完成的再听动作。不替学生说出位置、情感或变化方向。',evidence:'第 53 页，核对同一独唱的 A 段与再现段，保留学生选择的位置。',transfer:'请说出一处你听到的变化，分别描述前后音乐的情感特点，再用具体声音说明理由。'}
 ];
 const issues={
  personal:'只说了自己的感受',vague:'情感描述笼统',flat:'说不清变化',mood:'用情绪代替风格',name:'只报名称或调式',
@@ -2501,10 +2532,10 @@ function laterOptions(x){return [...(x.i<2&&!x.changes.some(t=>t.stage==='compar
 function giveCue(x){
  const style=x.i===1;
  if(x.lastNeed==='explain'&&x.i===2&&lastAnswer(x).includes('拖得久'))return '你说“拖得久一点”。把两个句尾连起来听，你想用这个细节说明怎样的情感？';
- return ({personal:'如果说的是音乐本身，你会怎么形容它？',place:'再听一次，听到你想说的那一句时举一下手。',sound:'请把刚才指出的那一句和前一次连起来听，哪个声音细节引起了你的注意？',parallel:'用刚才听甲的办法再听乙，你会选哪一处和甲对照？',explain:style?'你指出的那一处声音，怎样配合资料里说的表演？':x.i===2?'把你说的那一句和前一次连起来听，怎样用声音说明你刚才的判断？':'在你选的同一句里，听到的声音和你说的情感有什么联系？'})[x.lastNeed]||'你会用哪一处声音来解释自己的判断？'
+ return ({personal:'如果说的是音乐本身，你会怎么形容它？',place:'再听一次，听到你想说的那一句时举一下手。',sound:'请把刚才指出的那一句和前一次连起来听，哪个声音细节引起了你的注意？',parallel:'刚才你在第一首里注意到了什么？再到第二首里找一找，听起来一样吗？',explain:style?'你刚才听到的那一句，是怎样配合舞蹈或歌唱的？':x.i===2?'把这句和前一次的唱法比一比。你听到了什么，才有这样的感觉？':'在你选的同一句里，听到的声音和你说的情感有什么联系？'})[x.lastNeed]||'你会用哪一处声音来解释自己的判断？'
 }
 function teachingQuestion(x){
- if(x.group)return x.i===1?'请选同一方面，各举一处声音例子。读过资料后，你怎样理解两首作品的表演方式？':'跟着甲、乙同一句打拍，你会怎样用拍点来解释两段音乐的情感？';
+ if(x.group)return x.i===1?'再听刚才选的两句。你听到的节奏或伴奏，怎样配合舞蹈或歌唱？':'跟着甲、乙同一句打拍，你会怎样用拍点来解释两段音乐的情感？';
  if(x.i===1)return x.lastNeed==='name'?'先放下名称，各找一句，听声音如何配合。你会怎样用它来解释表演方式？':'甲乙各选一句，试着用同一个动作跟随。结合资料，你怎样理解动作和声音的联系？';
  return '这段钢琴也适合你刚才的描述吗？回到甲乙的同一句，'+({tempo:'轻轻打拍，你会怎样补充刚才的情感描述？',fade:'再听乐句的强弱，你想怎样补充原来的描述？',touch:'留意相邻的音怎样接起来，你会怎样描述原作的情感？'})[x.axis]
 }
@@ -2686,9 +2717,9 @@ function audit(x){
 }
 function questionFor(x){
  if(x.stage==='hear')return outline[x.i].goal;
- if(x.stage==='observe')return '选同一方面，各指出一处声音。先留下你的观察。';
- if(x.stage==='solo')return x.i===1?'先听新录音，按同一方面各写出一处声音表现。':outline[x.i].transfer;
- if(x.stage==='explain')return '结合资料，选一项异同，说明音乐怎样配合表演形式或用途。';
+ if(x.stage==='observe')return '先听一首歌里的节奏或伴奏，再去另一首里听一听。两首歌里各有哪一句让你印象最深？';
+ if(x.stage==='solo')return x.i===1?'这两段新录音听起来有什么不同？两段里各找一句，说说你是怎么听出来的。':outline[x.i].transfer;
+ if(x.stage==='explain')return '读完资料，再听刚才选的两句。你听到的声音和资料里介绍的表演有什么联系？';
  return x.lastPrompt
 }
 function accessibleCard(x){
@@ -3043,7 +3074,7 @@ function rateView(){
  <div class="transcript stack">
  <div class="row between"><h3>${ri===4?'模拟回答':'本机作答'}　${p.name}</h3>${ri!==4&&x.items.every(t=>!t.trim())?link('write','去听辨作答'):''}</div>
  ${ri===4?'<p class="small">虚构示例。允许与实际声音相符的其他解释。</p>':''}
- ${x.items.map((s,j)=>`<div><p class="small">${j+1}. ${esc(questions(i)[j])}</p><div class="preview">${esc(s||'（空白未答）')}</div></div>`).join('')}
+ ${x.items.map((s,j)=>`<div><p class="small">${j+1}. ${esc(ri===4?questions(i)[j]:asked(work[i],i,j))}</p><div class="preview">${esc(s||'（空白未答）')}</div></div>`).join('')}
  ${p.context?'<p class="small">'+esc(p.context)+'</p>':''}
  ${x.markLog.length?'<p class="small">作答标记　'+x.markLog.map(t=>esc(t.key)+' '+fmt(t.s)).join('　')+'</p>':''}
  ${ri!==4&&work[ri].before?'<details><summary>打开资料前的回答</summary><p class="copy">'+work[ri].before.map(esc).join('\n')+'</p></details>':''}
@@ -3308,9 +3339,9 @@ function mobilePlay(){
 }
 
 const lessonsU=[
- {name:'风格对比',dim:'音乐风格辨识与理解',ids:['sa','sb'],title:'两首都是二拍子，为什么听起来不同？',pieces:['赛乃姆','歌唱吧，我的库木孜'],ref:'50、51、53',task:'选同一个方面比较甲、乙。分别指出一处你听到的特点，先不猜地域。',card:'甲是维吾尔族民间歌舞曲，教材介绍了重复与切分节奏。乙是柯尔克孜族库木孜弹唱，用拟人的方式赞美乐器。两首都记作 2/4 拍。调式、节奏都可作线索，不能凭单个特点推断民族或国别。',tip:'甲开头的短句后来怎样再次出现？乙的乐句怎样停顿？试着跟着两段打拍，再说哪些地方让你想到舞步或歌唱。',ask:'联系歌舞和弹唱，解释两段各一处声音。哪一处只凭声音还无法判断？'},
- {name:'情感比较',dim:'音乐情感感知与理解',ids:['ya','yb'],title:'同一句旋律，速度如何影响情绪？',pieces:['青春舞曲','青春舞曲'],ref:'44、52',task:'分开写一写，音乐表达了怎样的情感？你自己的感受是什么？',card:'《青春舞曲》是维吾尔族民歌。跟着甲、乙轻拍，找出相同旋律出现的位置，比较拍点的疏密。速度之外，音色、力度和伴奏也可能影响感受。',tip:'挑出甲、乙中相同的一句。哪一段能在同样长的时间里唱出更多字？你的情绪判断有变化吗？',ask:'用同一句旋律解释两段的情绪差异。哪些感受可能还与速度以外的因素有关？'},
- {name:'反馈调整',dim:'音乐情感感知与理解',ids:['ma','mb'],title:'旋律回来时，哪里变了？',pieces:['在那银色的月光下','在那银色的月光下'],ref:'48、49、53',task:'先找一处相似和一处不同。你觉得音乐表达的情感有没有变化？',card:'这首塔塔尔族民歌采用三段体。使用同一首独唱录音，甲听 A 段，乙听再现段。',tip:'从两句相同的开头往后听。找到音符分得更细的地方，试着唱一遍，再说感觉有什么不同。',ask:'复听后，把位置、听到的变化和你的情感判断连起来。如果觉得情绪没变，也请说明依据。'}
+ {name:'风格对比',dim:'音乐风格辨识与理解',ids:['sa','sb'],title:'这两首歌听起来有什么不同？',pieces:['赛乃姆','歌唱吧，我的库木孜'],ref:'50、51、53',task:'你可以比较节奏，也可以比较伴奏。每首歌选一句，说说你听到了什么。',card:'《赛乃姆》是维吾尔族民间歌舞曲。《歌唱吧，我的库木孜》是柯尔克孜族弹唱歌曲，演唱者边唱边弹库木孜。两首歌的乐谱都标着 2/4 拍。',tip:'跟着两首歌各拍几下。听到哪一句时，你拍手的方式变了？',ask:'回到刚才选的两句。你听到的节奏或伴奏，是怎样配合舞蹈或歌唱的？'},
+ {name:'情感比较',dim:'音乐情感感知与理解',ids:['ya','yb'],title:'同一句歌，两次唱得一样快吗？',pieces:['青春舞曲','青春舞曲'],ref:'44、52',task:'哪一句最能让你听出歌声里的心情？你听了有什么感受？',card:'《青春舞曲》是维吾尔族民歌。听同一句歌词时，可以跟着音乐打拍，留意两次拍子之间的间隔。',tip:'跟着同一句歌词轻轻打拍。哪一遍的拍子挨得更近？',ask:'再听同一句歌词。唱得快慢和你听出的心情有什么关系？还有什么声音让你有这种感觉？'},
+ {name:'反馈调整',dim:'音乐情感感知与理解',ids:['ma','mb'],title:'旋律再次出现时，你听出了什么？',pieces:['在那银色的月光下','在那银色的月光下'],ref:'48、49、53',task:'挑一句你记得的旋律。听听第二次是怎么唱的，想想歌声里的心情有没有变。',card:'《在那银色的月光下》是一首塔塔尔族民歌。甲和乙来自同一首独唱，甲是第一段，乙是这段旋律再次出现的部分。',tip:'把两次唱到这句的地方连起来听。留意每个字唱了多久。',ask:'你比较的是哪一句？两次的唱法让你听出了怎样的心情？'}
 ];
 const blankU=()=>lessonsU.map(()=>({phase:0,plays:{},heard:{},initial:'',revision:'',note:'',gap:0}));
 let unit=1,units=blankU();
@@ -3359,7 +3390,7 @@ function availability(){
  const ids=lessonsU[unit].ids;
  if(ids.some(k=>!files[k]))return '可使用官网录音';
  if(!ids.every(available))return '正在载入课堂选段…';
- return ids.some(k=>files[k]!==bundled(k))?'已选本机录音':'教材原声 · 即点即听'
+ return ids.some(k=>files[k]!==bundled(k))?'已选本机录音':'教材原声'
 }
 function updateAvailability(){
  const tag=$('#availability');if(tag)tag.textContent=availability();
@@ -3428,10 +3459,26 @@ function bookBar(){
 }
 loadBook();
 
+function listenAgain(c,gap=0){
+ return ['再听一遍。听到你想说的那一句，就按下暂停。','刚才听到的哪一个声音让你这样想？',c.tip,'再听一遍，用自己的话说说你的发现。'][gap]
+}
+const answerStarts=['我听到的区别是……','第一遍听起来……第二遍听起来……','我注意到第二次唱到这句时……'];
+const lessonTips=[
+ '先让学生用同一种听法比较两首歌，再结合歌舞和弹唱的资料解释听到的特点。若学生只说出曲名或民族名称，可以追问“哪一句让你这样想？” 节奏和调式能帮助描述音乐，不能单凭一个特点判断作品来自哪里。',
+ '先记录学生对歌声的描述和自己的感受，再请学生用同一句歌词比较两次的速度。打拍时听稳定拍点之间的间隔，不能靠一句里唱了多少字来判断快慢。',
+ '先请学生指出重复的乐句，再比较两次的唱法。若学生感到心情没变，也请他用听到的细节解释。'
+];
+function unitGuide(){
+ const c=lessonsU[unit];
+ showDlg('教师提示',`<h3>${c.name}</h3><p>${lessonTips[unit]}</p>
+ <h3>怎样组织复听</h3><p>保留学生第一次的回答，再打开作品资料。根据回答选择一句提示，让学生回到录音核对。最后一起看两次回答有什么变化。</p>
+ <p class="small">本页只用于演示，请用虚构回答。记录保存在当前浏览器，可在底部“记录”中查看和导出。</p>
+ <div class="line">${link('sources','录音与出处')}${link('help','使用说明')}</div>`)
+}
 function unitView(){
  const c=lessonsU[unit],x=units[unit],n=x.phase;
- const cue=['你听到变化时，能按下暂停，指出具体位置吗？','把刚才的判断和一处具体声音联系起来。',c.tip,'撤去提示，请自己整理依据。'][x.gap??0];
- const field=(key,l,ph='')=>`<label class="q ${key}"><span>${l}</span><textarea rows="3" data-u="${key}" maxlength="1200" placeholder="${ph}">${esc(x[key])}</textarea></label>`;
+ const cue=listenAgain(c,x.gap);
+ const field=(key,l,ph='')=>`<div class="responseArea"><label class="q ${key}"><span>${l}</span><textarea rows="3" data-u="${key}" maxlength="1200" placeholder="${ph}">${esc(x[key])}</textarea></label>${inputHint()}</div>`;
  const trackInfo=[
  [['赛乃姆','09','30','《十二木卡姆》选段'],['库木孜','08','29','库木孜弹唱']],
  files.y?[['青春舞曲','10','31','实践与创造一2 · 前段'],['青春舞曲','10','31','实践与创造一2 · 后段']]:[['青春舞曲','02','','原调原速伴奏'],['青春舞曲','03','','原调慢速伴奏']],
@@ -3449,7 +3496,7 @@ function unitView(){
  }).join('');
  const titles=unit===0?'《赛乃姆》与《歌唱吧，我的库木孜》':'《'+c.pieces[0]+'》';
  const card=`<div class="soft"><strong>${titles}</strong><p>${c.card}</p><small>人音版七下《天山之音》第 ${c.ref} 页</small></div>`;
- if(project)return `<section class="screen"><div class="row between"><h2>天山之音　${c.name}</h2>${btn('exit','退出投屏',true)}</div><div class="intro"><h1>${n?c.ask:c.task}</h1></div><div class="deck">${players||'<p class="soft">请恢复内置录音或由教师在出版社平台播放。</p>'}${n?card:''}</div></section>`;
+ if(project)return `<section class="screen"><div class="row between"><h2>天山之音　${c.name}</h2>${btn('exit','退出投屏',true)}</div><div class="intro"><h1>${n?c.ask:c.title}</h1>${n?"":`<p class="castPrompt">${c.task}</p>`}</div><div class="deck">${players||'<p class="soft">请恢复内置录音或由教师在出版社平台播放。</p>'}${n?card:''}</div></section>`;
 
  const chart=`<details><summary>展开教材六项对比表</summary><p class="small">只写有依据的观察。听不出的可记“无法判断”。</p><div class="gridU"><b>项目</b><b>甲</b><b>乙</b>${aspects.map((a,i)=>`<small>${a}</small>`+[0,1].map(j=>`<input type="text" aria-label="${a}${'甲乙'[j]}" maxlength="180" data-u="grid${i}${j}" value="${esc(x['grid'+i+j])}">`).join('')).join('')}</div></details>`;
 return `${mountainHeader(courseOrder[unit], bookBar()+link('unitLesson','<span>进入</span>策略演练'+icon('out',17)))}
@@ -3468,16 +3515,16 @@ return `${mountainHeader(courseOrder[unit], bookBar()+link('unitLesson','<span>�
  ${unit===1?'<p>也可改用 02 原调原速、03 原调慢速。范唱 01 另列，不计入这组比较。</p>':''}
  <div class="row">${c.ids.slice(0,unit===2?1:2).map((k,j)=>`<label class="file">${unit===2?'选择完整独唱':unit===1?'选择伴奏 0'+(j+2):'选择原声'+('甲乙'[j])}<input type="file" accept="audio/*" data-audio="${k}"></label>`).join('')}</div>
  ${c.ids.some(k=>files[k])?link('removeU','移除本组录音'):''}
- ${x.source&&!x.source.startsWith('人音')?'<p>这里保留的是旧版演示记录。请在记录汇总里保存并新开一轮，再用原声作答。</p>':''}</details>
+ ${x.source&&!x.source.startsWith('人音')?'<p>这里保留的是旧版演示记录。请在记录汇总里归档并新建，再用原声作答。</p>':''}</details>
 </section><section class="paper teacher" id="workspace">
  ${sourceHeading('课堂任务',`<small>${c.dim}</small>`,'edit')}
  ${stepper(['初听','复听','对照'],n,i=>i<n,'uphase')}
- <div class="content stack">${n===0?`<h3>${c.title}</h3><p>${c.task}</p>${field('initial','初听回答','写下听完甲、乙两段的初步判断…')}<p class="small">初答将自动保留。请使用虚构回答。</p>`:n===1?`
+ <div class="content stack">${n===0?`<h3>${c.title}</h3><p>${c.task}</p>${field('initial','我的回答',answerStarts[unit])}`:n===1?`
  ${card}<p class="preview">${esc(x.initial)}</p>
- <label class="q">教师根据初答选择支持<select id="guidance">${['找不到位置','只有判断，缺少依据','针对这两段再比较','可以独立解释'].map((l,i)=>`<option value="${i}" ${i===x.gap?'selected':''}>${l}</option>`).join('')}</select></label>
+ <label class="q">复听时，学生需要什么帮助？<select id="guidance">${['找到要听的那一句','说出判断的理由','把两段放在一起听','自己试一试'].map((l,i)=>`<option value="${i}" ${i===x.gap?'selected':''}>${l}</option>`).join('')}</select></label>
  <p class="soft" id="cue">${cue}</p>${unit===0?chart:''}${field('revision',c.ask)}`:`
- ${card}<h3>打开资料前</h3><p class="preview">${esc(x.initial)}</p><small>教师反馈</small><p>${esc(x.prompt)}</p><h3>复听之后</h3><p class="preview">${esc(x.revision)}</p>${field('note','教师观察','补充了哪些声音依据？是否仍需要提示？')}<p class="small">课堂修订只反映当次表现。检验独立运用需另选可比材料。</p>`}</div>
- <div class="row between actions">${n===2?btn('uback','返回修订',true):link('guide','教师使用说明')}${btn('uNext',['打开作品资料','查看前后回答','下一项对比'][n]+icon('next',16))}</div></section></div>`
+ ${card}<h3>第一次听</h3><p class="preview">${esc(x.initial)}</p><small>复听提示</small><p>${esc(x.prompt)}</p><h3>再听一次</h3><p class="preview">${esc(x.revision)}</p>${field('note','教师观察','学生这次多听出了什么？还需要怎样的帮助？')}`}</div>
+ <div class="row between actions">${n===2?btn('uback','返回修订',true):link('guide','教师提示')}${btn('uNext',['查看资料，再听一次','对照两次回答','下一项活动'][n]+icon('next',16))}</div></section></div>`
 }
 function unitNext(){
  const x=units[unit],n=x.phase;
@@ -3487,8 +3534,8 @@ function unitNext(){
  if(n&&x.material&&x.material!==set)return msg('初听与复听使用的材料不同。请恢复初听录音或另开一轮。');
  const desc='人音配盘 · '+set+' · '+lessonsU[unit].ids.map(k=>files[k]?(files[k].startsWith('blob:')?'本机选入':'网页内置'):'官网自报').join(' / ');
  
- if(!lessonsU[unit].ids.every(k=>files[k]?x.heard[n+'-'+k]:x.external?.[n+'-'+k]))return msg('请先分别播放甲、乙两段，再继续。')
- if(!(n?x.revision:x.initial).trim())return msg('请先写下这次的回答。')
+ if(!lessonsU[unit].ids.every(k=>files[k]?x.heard[n+'-'+k]:x.external?.[n+'-'+k]))return msg('请先播放两段录音。')
+ if(!(n?x.revision:x.initial).trim())return msg('请先写下你听到的内容。')
  if(!n){x.source=desc;x.material=set}else{x.relisten=desc;x.prompt=$('#cue').textContent}
  clearTimeout(timer);$('#toast').hidden=true;x.phase++;render()
 }
@@ -3502,7 +3549,7 @@ function render(top=true){
  if(mode==='unit')teacher=courseOrder[unit];else if(mode==='teach')unit=courseOrder[teacher];
  $$('nav [data-go]').forEach(b=>{b.classList.toggle('sel',b.dataset.go===mode);b.setAttribute('aria-pressed',b.dataset.go===mode);if(b.dataset.go===mode)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  main.innerHTML=mode==='records'?recordPage():mode==='unit'?unitView():project?projectView():mode==='listen'?listenView():mode==='teach'?teacherView():rateView();
- document.body.classList.remove('typing');lastPlayed=0;if(mode!=="records")players();mobilePlay();slideControls();drawMarks();refreshStats();updateTabs();if($('#stats'))clockId=setInterval(refreshStats,1000);
+ statusText();document.body.classList.remove('typing');lastPlayed=0;if(mode!=="records")players();mobilePlay();slideControls();drawMarks();refreshStats();updateTabs();if($('#stats'))clockId=setInterval(refreshStats,1000);
  const gear=$('.mobileGear');if(gear){const notes=$('#materialNotes');gear.onclick=()=>{notes.open=!notes.open};notes.ontoggle=()=>gear.setAttribute('aria-expanded',notes.open)}
  if(top){main.focus({preventScroll:true});document.body.scrollTop=0}
 }
@@ -3521,7 +3568,7 @@ function step(n){
  if(mode==='listen')question[at]=n;else if(mode==='teach')lessons[teacher].step=n;else entry().step=n;
  const box=$('#workspace');
  box.innerHTML=mode==='listen'?answerView():mode==='teach'?teachStep():rateStep();
- updateTabs();slideControls();
+ updateTabs();slideControls();statusText();
  box.tabIndex=-1;box.focus({preventScroll:true});
  const r=box.getBoundingClientRect();
  if(r.top<0||r.top>window.innerHeight*.44)box.scrollIntoView({block:'start'})
@@ -3555,9 +3602,15 @@ function actions(s){
  case 'archive':return archive();
  case 'csv':return csv();
  case 'full':return saveJSON('音乐欣赏演示备份',{rounds:allData()});
- case 'wipe':if(confirm('删除当前浏览器里的全部演示记录，包括归档轮次？')){try{localStorage.removeItem(archiveKey);localStorage.removeItem(key)}catch{return alert('删除失败，请检查浏览器存储权限。')}past=[];$('#dialog').close();resetRound()}return;
+ case 'wipe':if(stale)return msg('其他标签页已更新记录，请刷新后再操作。');if(confirm('删除当前浏览器里的全部演示记录，包括归档轮次？')){try{localStorage.removeItem(archiveKey);localStorage.removeItem(key)}catch{return alert('删除失败，请检查浏览器存储权限。')}past=[];$('#dialog').close();resetRound()}return;
  case 'jumpUnit':unit=courseOrder[teacher];return go('unit'); case 'unitLesson':teacher=courseOrder[unit];return go('teach');
- case 'guide':return help();
+ case 'guide':return unitGuide();
+ case 'sources':return sources();
+ case 'help':return help();
+ case 'clearRound':
+  if(stale)return msg('其他标签页已更新记录，请刷新后再操作。');
+  if(confirm('清空本轮的作答和评分？已归档的记录不受影响。'))resetRound();
+  return;
  case 'uNext':return unitNext();
  case 'uback':units[unit].phase=1;return render();
  case 'close':return $('#dialog').close();
@@ -3577,7 +3630,7 @@ function actions(s){
   if(!w.ans.slice(0,2).every(t=>t.trim()))return msg('先完成前两问，再打开资料。');
   if(!w.heard['甲']||!w.heard['乙'])return msg('请先播放甲、乙两段录音。');
   w.before=w.ans.slice(0,2);w.open=true;step(2);break;
- case 'outwork':saveJSON('听辨演示',{responses:work.map((r,i)=>({...r,task:pieces[i].name,tracks:pieces[i].ids,questions:questions(i),context:pieces[i].context,unanswered:r.ans.map(s=>!s.trim())}))});break;
+ case 'outwork':saveJSON('听辨演示',{responses:work.map((r,i)=>({...r,task:pieces[i].name,tracks:pieces[i].ids,questions:r.ans.map((v,j)=>asked(r,i,j)),context:pieces[i].context,unanswered:r.ans.map(s=>!s.trim())}))});break;
  case 'pair':return startPair();
 
  case 'score':submitRating();break;
@@ -3606,7 +3659,9 @@ document.addEventListener('input',e=>{
  let o=e.target,v=o.value,d=o.dataset;
  if(o.matches('textarea,input[type=text]')&&/sk-[a-z0-9_-]{12,}/i.test(v)){o.value=v=v.replace(/sk-[a-z0-9_-]{12,}/ig,'');msg('检测到疑似密钥，已移除。只在启动时的隐藏输入框中填写。')}
  if(d.u!=null)units[unit][d.u]=v;
- if(d.answer!=null){touch();work[at].ans[+d.answer]=v;$('#letters').textContent=v.length+' / 1200';updateTabs()}
+ if(d.answer!=null){touch();const w=work[at];
+ if(!w.asked)w.asked=w.ans.map((s,j)=>s.trim()?asked(w,at,j):'');
+ w.asked[+d.answer]=questions(at)[+d.answer];w.ans[+d.answer]=v;$('#letters').textContent=v.length+' / 1200';updateTabs()}
 
  if(o.id==='resolveWhy')entry().why=v;
  if(o.id==='whyScore')entry().draft.why=v
@@ -3625,13 +3680,13 @@ document.addEventListener('change',e=>{
  if(unit===2)replaceFile('m');
  for(const k of unit===2?['ma','mb']:[d.audio])replaceFile(k,URL.createObjectURL(o.files[0]));
  render(false);return}
- if(o.id==='guidance'){let x=units[unit];x.gap=+o.value;$('#cue').textContent=['你听到变化时，能按下暂停，指出具体位置吗？','把刚才的判断和一处具体声音联系起来。',lessonsU[unit].tip,'撤去提示，请自己整理依据。'][x.gap]}
+ if(o.id==='guidance'){let x=units[unit];x.gap=+o.value;$('#cue').textContent=listenAgain(lessonsU[unit],x.gap)}
  if(o.name==='fam'){work[at].fam=o.value;updateTabs()}
 
  if(o.id==='status'){const r=entry().draft;r.status=+o.value;r.marks=Array(3).fill(r.status===1?0:null);step(0);$('#status').focus({preventScroll:true})}
 
 });
-$('#info').onclick=help;$('#src').onclick=sources;$('#clear').onclick=()=>{if(confirm('删除当前轮次？已归档的记录和已下载文件将保留。'))resetRound()};
+$('#info').onclick=help;
 const prefix='listen-lab.v2.',key=prefix+'draft',archiveKey=prefix+'history';
 const newID=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7);
 let session=newID(),past=[],hasData=false,failed=false,stampSaved='';
@@ -3661,7 +3716,19 @@ function persist(){if(stale)return;
  statusText()
 }
 function statusText(){
- $('#saved').textContent=failed?'本机存储不可用，请立即导出':hasData?'已保存到本机 · 汇总记录':'本机自动保存 · 汇总记录'
+ const warn=$('#saveWarning'),reason=stale?'另一标签页更新了记录。自动保存已暂停，请先导出本页内容，再刷新。':failed?'无法在当前浏览器保存。请到“记录”导出回答。':'';
+ warn.hidden=!reason;
+ if(warn.textContent!==reason)warn.textContent=reason;
+ for(const mark of $$('[data-saved]')){
+  const field=mark.closest('.responseArea')?.querySelector('textarea');
+  const show=!!(field?.value.trim()&&(hasData||reason));
+  const state=reason?'未保存':'已保存';
+  if(mark.textContent!==state){mark.textContent=state;mark.classList.toggle('unsaved',!!reason)}
+  if(mark.hidden===show)mark.hidden=!show
+ }
+}
+function inputHint(){
+ return `<div class="answerMeta"><small>请用虚构回答，不填姓名和学号。</small><span data-saved hidden role="status">已保存</span></div>`
 }
 function resetRound(){
  haltAuto();stop();forget();legacy=[];books={};guides={};undoExamples={};finishedBooks=[];arm=0;stamp=0;demo={};units=blankU();unit=1;question=[0,0,0,0];work=pieces.map(empty);lessons=newLessons();histories={};ratings={};at=0;ri=4;teacher=0;review=false;session=newID();hasData=false;stampSaved='';
@@ -3680,7 +3747,7 @@ function rows(o){
  });
  o.work.forEach((x,i)=>{
   if(!x.ans.some(Boolean)&&!x.fam&&!x.marks.length&&!Object.keys(x.plays).length)return;
-  x.ans.forEach((v,j)=>add('独立听辨',lessonsU[i<2?1:0].dim,pieces[i].name,'独立',labels[(i<2?0:3)+j],v,{'题目':questions(i)[j],'看资料前':x.before?.[j],'作答状态':v.trim()?'已答':'空白','熟悉度':x.fam,'标记':x.marks.map(m=>m.key+fmt(m.s)).join(' / '),'播放次数':Object.values(x.plays).reduce((a,b)=>a+b,0),'停留秒':Math.round(x.elapsed/1000)}))
+  x.ans.forEach((v,j)=>add('独立听辨',lessonsU[i<2?1:0].dim,pieces[i].name,'独立',labels[(i<2?0:3)+j],v,{'题目':asked(x,i,j),'看资料前':x.before?.[j],'作答状态':v.trim()?'已答':'空白','熟悉度':x.fam,'标记':x.marks.map(m=>m.key+fmt(m.s)).join(' / '),'播放次数':Object.values(x.plays).reduce((a,b)=>a+b,0),'停留秒':Math.round(x.elapsed/1000)}))
  });
  const routes={...o.histories};o.lessons.forEach((x,i)=>routes[[i,x.group,x.kind].join('-')]=x);
 
@@ -3735,8 +3802,8 @@ document.addEventListener('click',e=>{
 });
 window.addEventListener('pagehide',()=>{if((mode==='listen'||mode==='teach')&&hasData&&!stale){logTime();persist()}});
 let stale=false;
-window.addEventListener('storage',e=>{if(e.key===key&&e.newValue){try{const stored=JSON.parse(e.newValue);if(stored.id===session&&stored.time===stampSaved)return}catch{}}if(e.key===key||e.key===archiveKey||!e.key){stale=true;$('#saved').textContent='其他标签页已更新，请刷新';msg('其他标签页已修改记录，本页暂停自动保存，请刷新。')}});
-$('#saved').onclick=records;
+window.addEventListener('storage',e=>{if(e.key===key&&e.newValue){try{const stored=JSON.parse(e.newValue);if(stored.id===session&&stored.time===stampSaved)return}catch{}}if(e.key===key||e.key===archiveKey||!e.key){stale=true;statusText()}});
+
 restore();statusText()
 
 if(['unit','teach','rate','listen','records'].includes(location.hash.slice(1)))mode=location.hash.slice(1);
