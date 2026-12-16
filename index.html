@@ -4678,7 +4678,7 @@ render()
 <script>
 // Fixed fictional inputs, independent of the teacher's choices. No automatic grading.
 (()=>{
-const box=$('#ensemble'), archive=[[{"reason":"学生笼统说“欢快、差不多”，需用稳定拍点间隔比较同一句原声，避免字多推断速度。","question":"先听钢琴A、B，感受拍点快慢；再回《青春舞曲》甲乙同一句，用拍手或轻点感受稳定拍点的间隔，说说哪一遍更密还是差不多。","model":"deepseek-flash","originalBars":["1355","4322","3455","6600","1355","4566","5432","1100"],"bars":["1355","4322","3455","6600","1355","4566","5432","1000"],"axis":"tempo","readyMs":1290,"student":"两段都很欢快，我觉得差不多。","evidence":"第52页教材《青春舞曲》两种原速录音，以相同唱句为参照。速度听稳定拍点的间隔，歌词字数不能代替速度。","requirement":"根据“欢快”写一段可以哼唱的钢琴旋律，让开头的动机再出现。先同原作比较整体感受，再回到两版原声的同一句听拍点。","renderMs":380,"elapsed":0.889,"arrangement":"piano-3","rewrite":"先把原作和钢琴片段交替听，你刚才用的“欢快”都贴切吗？回到甲乙同一句，跟着打拍，你想补充什么？","why":"保留教师版校对的拍点动作。原问把“更密”和“差不多”设成选项，改为允许学生用自己的话解释。","reply":"原来都是欢快，可乙让我更着急。我还说不上来是哪一句。","focus":"vague"},{"reason":"学生复听已说清两版都欢快、乙更着急，但未定位到具体唱句；需回到原作同一句指认。","question":"回到原作，找到你刚才说“更着急”的那一句，跟着稳定拍点轻轻打拍，指给我看是哪一句。","model":"deepseek-flash","readyMs":672,"student":"原来都是欢快，可乙让我更着急。我还说不上来是哪一句。","evidence":"第52页教材《青春舞曲》两种原速录音，以相同唱句为参照。速度听稳定拍点的间隔，歌词字数不能代替速度。","requirement":"保留已有判断。先指认，不同时追问原因。只拟一句指向原作的再听提示。","elapsed":0.662,"rewrite":"再听乙，听到你说的“更着急”的地方就举一下手。","why":"保留学生用词，删除同时打拍的第二个动作。","reply":"是开头唱“太阳下山”的地方。乙好像每拍要唱更多字，所以我才觉得它更赶。","focus":"place"},{"reason":"学生已指出开头“太阳下山”处乙每拍字更多，但把字数多当作更赶的依据，尚未用稳定拍点间隔说明。","question":"回到开头“太阳下山”这一句，只听稳定拍点之间的间隔，乙和甲相比是更短、更长，还是差不多？","model":"deepseek-flash","readyMs":673,"student":"是开头唱“太阳下山”的地方。乙好像每拍要唱更多字，所以我才觉得它更赶。","evidence":"第52页教材《青春舞曲》两种原速录音，以相同唱句为参照。速度听稳定拍点的间隔，歌词字数不能代替速度。","requirement":"保留已有判断。只追问学生找到的声音能怎样支持原判断。只拟一句指向原作的再听提示。","elapsed":0.669,"rewrite":"甲乙开头那一句各打一遍拍，先不数字。拍与拍之间的间隔能怎样解释你说的“更赶”？","why":"保留原话中的位置，教师把封闭选项改为验证自己的判断。","reply":"甲乙开头那一句里，我打乙的下一拍等得短一点。甲像轻松地走，乙像催人往前，所以都欢快，但不完全一样。数几个字我还拿不准。","focus":"explain"}],[{"reason":"学生用欢快情绪代替风格判断，需先比较可直接听见的节奏疏密，再联系表演方式。","question":"请在两段音乐中各找一处：跟着稳定拍点数，同样拍数里哪段发音次数多？","model":"deepseek-flash","card":"甲《赛乃姆》：维吾尔族歌舞音乐。乙《歌唱吧，我的库木孜》：柯尔克孜族民歌，以库木孜弹唱。","readyMs":731,"student":"两首都让我想跟着动，风格应该是一样的。","evidence":"教材第50、51页，甲《赛乃姆》为歌舞音乐，乙《歌唱吧，我的库木孜》为库木孜弹唱。核对所听片段开头乐句的反复与唱句前后的伴奏。不要直接说出比较的结果。","requirement":"先按同一方面听两首作品，拟一个不预告答案的比较问题。依据教材只写两句表演背景，留给学生自己解释。","elapsed":0.719,"rewrite":"两段各挑一句，听声音怎样一组一组接下去。你能用听到的特点说明它怎样配合表演吗？","why":"资料卡与教材基础事实一致。只数发音容易混淆声部，也没有联系表演，改问两段的组织。","reply":"甲有节奏反复，乙里有拨弦声。一个是歌舞，一个是弹唱，所以不一样。","focus":"mood"},{"reason":"学生复听已说出甲有节奏反复、乙有拨弦声，但把两类表演直接当结论，未按同一方面比较。","question":"两段都跟着稳定拍点，用手轻点一下，听同样拍数里哪段发音更密、哪段更疏？","model":"deepseek-flash","readyMs":608,"student":"甲有节奏反复，乙里有拨弦声。一个是歌舞，一个是弹唱，所以不一样。","evidence":"教材第50、51页，甲《赛乃姆》为歌舞音乐，乙《歌唱吧，我的库木孜》为库木孜弹唱。核对所听片段开头乐句的反复与唱句前后的伴奏。不要直接说出比较的结果。","requirement":"保留已有判断。统一比较角度，两段各给出一处依据。只拟一句指向原作的再听提示。","elapsed":0.606,"rewrite":"你已经听到甲里有一小段反复。用同样的办法听乙，两段里你各能跟着接上哪一句？","why":"保留学生已找到的反复作为共同角度，不预设哪段更密，也不提前代替学生联系表演。","reply":"甲开头那一组节奏再来我能接着拍。乙也是一小句过去又一小句，唱到句尾时拨弦声还能接上来。但这跟表演有什么关系？","focus":"parallel"},{"reason":"复听已说清甲有反复、乙句尾有拨弦接上，但未把线索与“想跟着动”的判断连起来。","question":"用同一个拍手动作跟着甲和乙各拍一遍，你拍到的重复或接上的声音，怎样支持“想跟着动”这个判断？","model":"deepseek-flash","readyMs":810,"student":"甲开头那一组节奏再来我能接着拍。乙也是一小句过去又一小句，唱到句尾时拨弦声还能接上来。但这跟表演有什么关系？","evidence":"教材第50、51页，甲《赛乃姆》为歌舞音乐，乙《歌唱吧，我的库木孜》为库木孜弹唱。核对所听片段开头乐句的反复与唱句前后的伴奏。不要直接说出比较的结果。","requirement":"保留已有判断。只追问学生找到的声音能怎样支持原判断。只拟一句指向原作的再听提示。","elapsed":0.798,"rewrite":"你说甲的节奏让你接着拍，乙的拨弦能接上歌声。结合资料，这两种“接上”各怎样帮助表演？","why":"模型回到了最初的动感，漏掉学生刚问的表演关系。保留其衔接线索，并把目标拉回风格理解。","reply":"甲开头那一组节奏反复回来，跳舞的人就有地方接上下一步。乙一小句唱完，琴声还接着，像把唱句串起来。都让我想动，可它们配合表演的方法不一样。","focus":"explain"}],[{"reason":"复听仍说“后来好像变了”但未定位，先指认位置，不追问原因。","question":"请翻到第53页，在独唱再现段里，用指尖跟着旋律走，指到你觉得“后来好像变了”的那一句。","model":"deepseek-flash","readyMs":604,"student":"我觉得后来好像变了，但是想不起来在哪儿。","evidence":"第53页的独唱 A 段与再现段，比较相似乐句。不预设唱法、情绪、时值或力度一定变化。","requirement":"保留已有判断。先指认，不同时追问原因。只拟一句指向原作的再听提示。","elapsed":0.599,"rewrite":"再听一遍，在你想说的那一处举一下手。","why":"采用本机校对，去掉翻页和读谱要求，学生听到时用一个动作指出位置。","reply":"我能找到了，就是乙快结束时唱到最后一个字。","focus":"place"},{"reason":"学生已定位到乙段最后一个字，但只说位置未说声音；需追问该处声音本身。","question":"就听乙段最后那个字，它的声音是拖得长还是收得快？","model":"deepseek-flash","readyMs":676,"student":"我能找到了，就是乙快结束时唱到最后一个字。","evidence":"第53页的独唱 A 段与再现段，比较相似乐句。不预设唱法、情绪、时值或力度一定变化。","requirement":"保留已有判断。保留学生选的位置，听清具体声音。只拟一句指向原作的再听提示。","elapsed":0.672,"rewrite":"两段的最后一个字连起来听，你听到歌声是怎样收住的？","why":"模型限定了长短，网页校对又提前追问原因。此时只需学生描述同一位置。","reply":"甲好像一下就收住了。乙那个字拖了一会儿，好像还轻下去了。我不知道这能说它更伤心吗？","focus":"sound"},{"reason":"学生已听出甲收住快、乙拖长且渐轻，但未说明这些声音如何支持“舍不得”的判断。","question":"回到再现段那个拖长的字，再听它变轻的过程，你觉得这和你说的“舍不得”有什么关系？","model":"deepseek-flash","readyMs":876,"student":"甲好像一下就收住了。乙那个字拖了一会儿，好像还轻下去了。我不知道这能说它更伤心吗？","evidence":"第53页的独唱 A 段与再现段，比较相似乐句。不预设唱法、情绪、时值或力度一定变化。","requirement":"保留已有判断。只追问学生找到的声音能怎样支持原判断。只拟一句指向原作的再听提示。","elapsed":0.871,"rewrite":"再对照两个句尾，选你听得最清楚的一个细节。它让你怎样理解这句话的情感？","why":"“好像轻下去”尚未确认。“舍不得”是个人体验，不能当成作品的标准情感。","reply":"我再听，不敢说它一定更轻。乙的最后一个字停留得久，像是话还没说完。我听到的是留恋，不一定是更伤心。","focus":"explain"}]], storage='tianshan.class40.v1';
+const box=$('#ensemble'), archive=[[{"reason":"缺口是情感描述笼统；核听情感词能否由原作同一句补充。","question":"听钢琴A、B时，先想一个自己的情感词。再听原作同一句，这个词还能怎样补充。","model":"deepseek-flash","originalBars":["3212","3456","5321","2000","3212","3456","5432","1000"],"bars":["3212","3456","5321","2000","3212","3456","5432","1000"],"axis":"tempo","readyMs":1027,"elapsed":0.719,"arrangement":"piano-3","student":"两段都很欢快，我觉得差不多。","reply":"原来都是欢快，可乙让我更着急。我还说不上来是哪一句。","focus":"vague","evidence":"第52页教材《青春舞曲》两种原速录音，以相同唱句为参照。速度听稳定拍点的间隔，歌词字数不能代替速度。","requirement":"根据“欢快”写一段可以哼唱的钢琴旋律，让开头的动机再出现。先同原作比较整体感受，再回到两版原声的同一句听拍点。","rewrite":"听过钢琴 A、B，再跟着原作甲、乙的同一句轻轻打拍。你会怎样把两段的“欢快”说得更具体？","why":"保留钢琴与原作的比较。原问让学生重新想一个词，没有告诉他回到原作听什么，补入跟拍动作。","failed":false,"audit":"要求另想一个词，缺少听辨抓手。","retry":{"q":"跟着原唱同一句的拍点轻轻打拍，感受每两拍之间隔多久，再想想“欢快”还能怎样说得更具体。","comment":"补入了拍点间隔，但学生听不到要先比较钢琴与原作的要求。","card":"","decision":"仍需调整"}},{"reason":"学生尚未定位，只给一个举手动作，随音乐立即完成，不追问原因。","question":"再听一遍，听到你觉得最着急的地方就举手。","model":"deepseek-flash","readyMs":420,"elapsed":0.414,"student":"原来都是欢快，可乙让我更着急。我还说不上来是哪一句。","reply":"是开头唱“太阳下山”的地方。乙好像每拍要唱更多字，所以我才觉得它更赶。","focus":"place","evidence":"第52页教材《青春舞曲》两种原速录音，以相同唱句为参照。速度听稳定拍点的间隔，歌词字数不能代替速度。","requirement":"保留已有判断。先指认，不同时追问原因。只拟一句指向原作的再听提示。","rewrite":"再听一遍，听到你觉得最着急的地方就举手。","why":"保留学生自己的“着急”，给一个举手动作。","failed":false,"audit":"保留学生自己的“着急”，给一个举手动作。","retry":null},{"reason":"补上声音证据与判断之间的解释；核听点是稳定拍点间隔，不把字数当速度。","question":"再听甲乙开头“太阳下山”这一句，跟着稳定拍点轻拍，说说你听到的声音怎样支持你的判断。","model":"deepseek-flash","readyMs":620,"elapsed":0.615,"student":"是开头唱“太阳下山”的地方。乙好像每拍要唱更多字，所以我才觉得它更赶。","reply":"甲乙开头那一句里，我打乙的下一拍等得短一点。甲像轻松地走，乙像催人往前，所以都欢快，但不完全一样。数几个字我还拿不准。","focus":"explain","evidence":"第52页教材《青春舞曲》两种原速录音，以相同唱句为参照。速度听稳定拍点的间隔，歌词字数不能代替速度。","requirement":"保留已有判断。只追问学生找到的声音能怎样支持原判断。只拟一句指向原作的再听提示。","rewrite":"跟着甲、乙开头同一句打拍，先不数字。两拍之间的间隔，让你怎么理解刚才说的“更赶”？","why":"原问让学生轻拍，拍点间隔只出现在模型给教师的理由里。补进课堂问题，避免继续用每拍字数推断速度。","failed":false,"audit":"给教师的理由准确，但未让学生听拍点间隔。","retry":{"q":"再听开头“太阳下山”这一句，跟着稳定拍点轻拍，听拍与拍之间隔多久，再说说这和你觉得赶不赶有什么关系。","comment":"能引导听拍点间隔，仍应说清甲乙都要对照。","card":"","decision":"仍需调整"}}],[{"student":"两首都让我想跟着动，风格应该是一样的。","reply":"甲有节奏反复，乙里有拨弦声。一个是歌舞，一个是弹唱，所以不一样。","focus":"mood","evidence":"教材第50、51页，甲《赛乃姆》为歌舞音乐，乙《歌唱吧，我的库木孜》为库木孜弹唱。核对所听片段开头乐句的反复与唱句前后的伴奏。不要直接说出比较的结果。","requirement":"先按同一方面听两首作品，拟一个不预告答案的比较问题。依据教材只写两句表演背景，留给学生自己解释。","rewrite":"读过资料，再听两段。选同一方面比较，你觉得听到的特点和表演有什么联系？","why":"本轮接口未提供可用的比较问题和资料。使用核定教材资料与教师任务。","failed":true,"audit":"没有取得可用候选。按预案使用教材原声和相同资料。","retry":{"q":"听两段开头，各找一处伴奏或节奏的重复，说说它和表演方式怎样连起来。","comment":"资料齐全，但预设两段开头都有重复，需先核听。","card":"甲《赛乃姆》是维吾尔族歌舞音乐。乙《歌唱吧，我的库木孜》是柯尔克孜族民歌，以库木孜弹唱。","decision":"仍需调整"}},{"reason":"统一从声音组织角度比较，补乙的听辨依据，核听开头乐句的反复与唱句前后伴奏。","question":"再听两段，各找一处声音怎样重复或变化，说说你的依据。","model":"deepseek-flash","readyMs":505,"elapsed":0.498,"student":"甲有节奏反复，乙里有拨弦声。一个是歌舞，一个是弹唱，所以不一样。","reply":"甲开头那一组节奏再来我能接着拍。乙也是一小句过去又一小句，唱到句尾时拨弦声还能接上来。但这跟表演有什么关系？","focus":"parallel","evidence":"教材第50、51页，甲《赛乃姆》为歌舞音乐，乙《歌唱吧，我的库木孜》为库木孜弹唱。核对所听片段开头乐句的反复与唱句前后的伴奏。不要直接说出比较的结果。","requirement":"保留已有判断。统一比较角度，两段各给出一处依据。只拟一句指向原作的再听提示。","rewrite":"再听两段，各找一处声音怎样重复或变化，说说你的依据。","why":"两段按同一角度听声音的重复和变化。","failed":false,"audit":"两段按同一角度听声音的重复和变化。","retry":null},{"reason":"学生已听出甲开头节奏反复，缺的是把这一声音线索与歌舞表演联系起来；核听点是拍点与动作的配合。","question":"再听甲开头那组节奏，跟着拍点拍手，看看它怎样配合歌舞的表演。","model":"deepseek-flash","readyMs":598,"elapsed":0.592,"student":"甲开头那一组节奏再来我能接着拍。乙也是一小句过去又一小句，唱到句尾时拨弦声还能接上来。但这跟表演有什么关系？","reply":"甲开头那一组节奏反复回来，跳舞的人就有地方接上下一步。乙一小句唱完，琴声还接着，像把唱句串起来。都让我想动，可它们配合表演的方法不一样。","focus":"explain","evidence":"教材第50、51页，甲《赛乃姆》为歌舞音乐，乙《歌唱吧，我的库木孜》为库木孜弹唱。核对所听片段开头乐句的反复与唱句前后的伴奏。不要直接说出比较的结果。","requirement":"保留已有判断。只追问学生找到的声音能怎样支持原判断。只拟一句指向原作的再听提示。","rewrite":"甲的节奏能让你接着拍，乙的琴声能接上歌声。联系资料，这两种接续分别怎样帮助表演？","why":"原问只让学生再听甲。保留节奏与舞步的联系，补回学生提出的乙和弹唱，完成双段比较。","failed":false,"audit":"只问甲，没有接住乙的弹唱。","retry":{"q":"再听甲开头那组节奏和乙句尾的拨弦，结合资料说说这些声音怎样配合表演。","comment":"已兼顾两段的声音与表演。","card":"","decision":"可直接使用"}}],[{"reason":"学生尚未定位再现段，只用一个举手动作指认，不追问原因。","question":"再听一遍，听到同一段旋律再次唱起时，请举手。","model":"deepseek-flash","readyMs":538,"elapsed":0.523,"student":"我觉得后来好像变了，但是想不起来在哪儿。","reply":"我能找到了，就是乙快结束时唱到最后一个字。","focus":"place","evidence":"第53页的独唱 A 段与再现段，比较相似乐句。不预设唱法、情绪、时值或力度一定变化。","requirement":"保留已有判断。先指认，不同时追问原因。只拟一句指向原作的再听提示。","rewrite":"再听一遍，听到让你觉得有变化的地方就举手。","why":"学生要指认自己觉得有变化的一处。原问将任务换成找到再现的起点。","failed":false,"audit":"问题让学生找旋律重现的起点，偏离了自选位置。","retry":{"q":"再听一遍，听到你觉得有变化的地方就举手。","comment":"由学生自己指出听出变化的位置。","card":"","decision":"可直接使用"}},{"reason":"学生已定位到乙段末字，缺声音细节；核听该字收尾的力度与连接。","question":"再听乙段快结束时那个字，用自己的话说说声音是怎样唱出来或结束的。","model":"deepseek-flash","readyMs":532,"elapsed":0.518,"student":"我能找到了，就是乙快结束时唱到最后一个字。","reply":"甲好像一下就收住了。乙那个字拖了一会儿，好像还轻下去了。我不知道这能说它更伤心吗？","focus":"sound","evidence":"第53页的独唱 A 段与再现段，比较相似乐句。不预设唱法、情绪、时值或力度一定变化。","requirement":"保留已有判断。保留学生选的位置，听清具体声音。只拟一句指向原作的再听提示。","rewrite":"把甲和乙的最后一个字连起来听。两次歌声各是怎样收住的？","why":"保留学生指出的句尾，补上甲段的同一处。单听乙不足以支持变化判断。","failed":false,"audit":"只听乙，缺少甲的参照。","retry":{"q":"把甲、乙对应位置放在一起听，说说乙最后那个字的声音是怎样唱出来或结束的。","comment":"提到甲乙，回答却仍只要求描述乙。","card":"","decision":"仍需调整"}},{"reason":"学生已听出收尾差异，但未说明声音如何支持情感判断；核听点是收尾处的声音与情感判断的关联。","question":"再听甲和乙的最后一个字，选一处你听得最清楚的，说说它怎样影响你对音乐情感的判断。","model":"deepseek-flash","readyMs":628,"elapsed":0.619,"student":"甲好像一下就收住了。乙那个字拖了一会儿，好像还轻下去了。我不知道这能说它更伤心吗？","reply":"我再听，不敢说它一定更轻。乙的最后一个字停留得久，像是话还没说完。我听到的是留恋，不一定是更伤心。","focus":"explain","evidence":"第53页的独唱 A 段与再现段，比较相似乐句。不预设唱法、情绪、时值或力度一定变化。","requirement":"保留已有判断。只追问学生找到的声音能怎样支持原判断。只拟一句指向原作的再听提示。","rewrite":"再听甲和乙的最后一个字，选一处你听得最清楚的，说说它怎样影响你对音乐情感的判断。","why":"要求自选证据，允许保留对力度的疑问。","failed":false,"audit":"要求自选证据，允许保留对力度的疑问。","retry":null}]], storage='tianshan.class40.v1';
 const prompts=[
  ['听完你自己有什么感受？同一句歌词，两个版本分别唱出了怎样的心情？','同一句歌词，在甲、乙里分别跟着轻轻打拍。你想怎样形容音乐的心情？','再听乙，听到你想说的那一句就举手。','不数歌词，跟开头同一句打拍。拍点的间隔怎样支持你的感觉？'],
  ['选节奏或伴奏，甲乙各找一句。先记下你听到的声音，再说说你的风格判断。','读过资料，再听两段。选同一方面比较，你觉得听到的特点和表演有什么联系？','只听伴奏，甲乙各找一句。它们分别是怎样接着走的？','联系资料，你听到的声音是怎样配合表演的？'],
@@ -4781,11 +4781,11 @@ const allPlayed=(x,ids)=>ids.every(id=>x.heard.includes(id));
 function newDraft(x,live){
  const {i,r}=x,a=archive[i][r],control=!!all.arm;
  const b=control?null:live||a;
- const source=control?'教师与教材':live?'DeepSeek · 本轮生成':'DeepSeek · 12 月 14 日实测回放';
- return {i,r,source,input:a.student,focus:issues[a.focus],sample:sid(plans[i][3]),basis:a.evidence,requirement:control?'':a.requirement,
+ const source=control?'教师与教材':live?'DeepSeek · 本轮生成':a.failed?'未取得候选 · 教材备用任务':'DeepSeek · 12 月 15 日实测回放';
+ return {i,r,source,historyFail:!control&&!live&&a.failed,input:a.student,focus:issues[a.focus],sample:sid(plans[i][3]),basis:a.evidence,requirement:control?'':a.requirement,
  raw:b?.question||'',reason:b?.reason||'',card:b?.card||'',score:b?.bars?{bars:b.bars,originalBars:b.originalBars,axis:b.axis,arrangement:'piano-3'}:null,
  model:b?.model||'',time:b?.readyMs||0,question:control?prompts[i][r+1]:live?b.question:a.rewrite,
- why:control?ways[a.focus]:live?'':a.why,reviewed:false,live:!!live}
+ promptVersion:live?.promptVersion||'',why:control?ways[a.focus]:live?'':a.why,reviewed:false,live:!!live}
 }
 function instruments(x,info){
  const {ids}=info;
@@ -4832,7 +4832,7 @@ function samplePanel(x,d,arr){
 }
 function protect(d){
  if(!d?.live)return '';
- const q=d.raw,unsafe=/为什么更|哪段更|哪一段更|还是|哪段发音|变轻的过程|一定是|更悲伤|什么民族/.test(q);
+ const q=d.raw,unsafe=/为什么更|哪段更|哪一段更|还是|是否|哪段发音|变轻的过程|一定是|更悲伤|什么民族/.test(q);
  const invented=[...q.matchAll(/[“「]([^”」]+)[”」]/g)].some(m=>!d.input.includes(m[1]));
  const context=d.i===1&&/民族|调式|小调|国籍/.test(q)&&/推断|猜|属于|就是/.test(q);
  return unsafe||invented||context?'请检查原问中的限定选项、引语或未经核实的听觉判断，改写后再采用。':''
@@ -4842,21 +4842,24 @@ function protect(d){
 function reviewBody(x){
  const {i,r,draft:d}=x,a=archive[i][r],arr=x.log.at(-1).arr;
  const action=d.code&&!['name','mood','vague'].includes(d.code)?'调整一次复听提示':i===0&&!r?'拟写对照旋律':i===1&&!r?'拟定比较问题与资料':'调整一次复听提示';
- const direct=all.arm||d.forced||d.alternate&&!d.live;
+ const direct=all.arm||d.forced||d.historyFail||d.alternate&&!d.live;
  return `<h2>${d.focus}</h2>
  ${txt('第 '+Math.ceil(Number(d.sample.slice(1))/5)+' 组 · '+d.sample+' 的原话',d.input)}
  <p class="support">${esc(ways[d.code||a.focus])}</p>
+ ${!all.arm&&!d.forced&&!d.live&&!d.alternate?btn40('direct40','直接用教师问题 · 不调用 AI'):''}
  ${samplePanel(x,d,arr)}<p>本轮只跟进这一条回应。其他组中，已能解释的学生保留原判断，未定位的学生先指认，未交的单独确认。</p>
  <details><summary>八组轮流发言 · 查看其他回应</summary>${lines(arr.filter(t=>t.rep))}${coverage40(x)}<p>每组五人，各自在纸上作答。轮换发言人，当前选中的小组连续跟进同一位学生。保留缺答，避免用小组发言代替个人记录。</p></details>
  ${list40(arr)}
  <hr><h3>${direct?'教师组织复听':action}</h3><p class="muted">${esc(d.source)}${d.time?' · '+(d.time/1000).toFixed(2)+' 秒'+(d.live?'':'（历史就绪时间）'):''}</p>
- ${d.raw?txt('模型原问 · 仅供审核',d.raw):''}${protect(d)?txt('需修改',protect(d)):''}
+ ${d.raw?txt('模型原问 · 仅供审核',d.raw):''}
+ ${!all.arm&&!d.alternate&&!d.live&&!d.forced?`${txt('首轮核查',a.audit)}${a.retry?`<details><summary>再看补测 · ${a.retry.decision}</summary>${txt('调整生成要求后',a.retry.q)}${a.retry.card?txt('补测资料',a.retry.card):''}${txt('教师核查',a.retry.comment)}</details>`:''}`:''}
+ ${protect(d)?txt('需修改',protect(d)):''}
  ${d.card?txt('模型拟写的资料',d.card):''}
  ${d.score?`<p>DeepSeek 写出八小节音符。网页调整再现与结尾、编配并演奏同谱双速。原声与钢琴可作整体比较，速度对照限两版钢琴。</p>${instruments(x,roomData(x))}${txt('模型音符',d.score.originalBars.join(' '))}${txt('网页处理后',d.score.bars.join(' '))}`:''}
  <details><summary>核对材料与任务要求</summary><p>${esc(cases[i].origin)}</p>${txt('教材与声音依据',d.basis)}${d.requirement?txt('生成要求',d.requirement):''}${d.reason?txt('候选理由',d.reason):''}${i===1?txt('两班使用的核定资料',commonFacts):''}</details>
  ${teacherBridge&&!all.arm&&d.code!=='ready'&&!d.live&&!d.forced?btn40('generate','调用 DeepSeek · 仅发本例虚构输入，按次计费'):''}
  <label>教师课堂提问<textarea data-edit40="question" maxlength="170" rows="3">${esc(d.question)}</textarea></label>
- <label>取舍依据<textarea data-edit40="why" maxlength="240" rows="2">${esc(d.why)}</textarea></label>
+ <label>${d.live&&!d.forced?'原问核对后可直接采用，改写请简记原因':'取舍依据'}<textarea data-edit40="why" maxlength="240" rows="2">${esc(d.why)}</textarea></label>
  <label class="tick40"><input type="checkbox" data-edit40="reviewed" ${d.reviewed?'checked':''}>${checkItems(d)}</label>
  ${!direct?btn40('fallback','弃用候选，改用教材'):''}
  ${!direct?btn40('withdraw','撤去追问，独立重听'):btn40('withdraw','撤去追问，独立重听')}`
@@ -4879,6 +4882,47 @@ function coverage40(x){
  const left=Array.from({length:40},(_,j)=>sid(j+1)).filter(id=>!seen.has(id));
  return txt('累计进入小组样本 · '+seen.size+' / 40 人',left.length?'尚未轮到或缺答，后续轮换优先核对 '+left.join('、'):'每人至少一次进入小组样本。全班共同复听，教师只追问选中的回应。')
 }
+// Visible review interval excludes model requests, time outside the dialog and hidden tabs.
+// It includes audition and time spent reading. It is not a measure of learning or labor saved.
+let interval=null;
+function stopInterval(){
+ if(!interval)return;
+ const {x,start}=interval;interval=null;
+ x.reviewMs=(x.reviewMs||0)+Math.round(performance.now()-start);
+}
+function startInterval(){
+ const x=current();if(!interval&&box.open&&!cast&&!busy&&!document.hidden&&x.view==='review')interval={x,start:performance.now()}
+}
+function noteEffort(x,d){
+ stopInterval();d.visibleReviewMs=x.reviewMs||0;
+ d.modelWaitMs=x.waitMs||0;d.auditPlaybackMs=x.plays.filter(t=>t.i===x.i&&t.r===x.r&&t.phase==='review').reduce((n,p)=>n+p.ms,0);
+ d.retypedQuestion=d.raw?d.raw!==d.question:null;
+ d.promptVersion=d.promptVersion||'';
+ x.reviewMs=0;x.waitMs=0
+}
+function evidence40(x){
+ const events=x.decisions;
+ const field=k=>(events.reduce((n,d)=>n+(d[k]||0),0)/1000).toFixed(1);
+ const live=events.filter(t=>t.live);
+ return `<h3>教师操作记录</h3>
+ <p>本次实时返回 ${live.length} 条，原问采用 ${live.filter(d=>d.decision==='采用').length} 条，改写 ${live.filter(d=>d.decision==='改写').length} 条，其余为弃用或撤去提示。课前回放不计入实时返回。</p><p>回放中原问采用 ${events.filter(t=>!t.live&&t.raw&&t.decision==='采用').length} 条，改写 ${events.filter(t=>!t.live&&t.raw&&t.decision==='改写').length} 条。</p>
+ <p>审核页可见 ${field('visibleReviewMs')} 秒，其中试听约 ${field('auditPlaybackMs')} 秒。请求等待另计 ${field('modelWaitMs')} 秒。</p>
+ <p class="muted">页面停留会包含阅读和空闲。以上时间不含课前备课、收卡和课后整理。仅比较本次操作，不直接代表教师节省的时间。</p>
+ <details><summary>逐人查看两项独立表现</summary>
+ <p>情感课看情感描述、变化位置、声音与判断的联系。风格课先看能否按同一方面比较，再看能否把声音和资料联系起来。未交单列。课堂练习不自动评分。</p>
+ ${Array.from({length:40},(_,j)=>{
+ const t=(i,r)=>x.log.find(l=>l.i===i&&l.r===r)?.arr[j].answer||'未交';
+ return `<details><summary>${sid(j+1)}　修订与独答</summary>
+ ${txt('情感 · 课堂修订',t(0,3))}${txt('情感 · 新曲独答',t(3,0))}
+ ${txt('风格 · 课堂修订',t(1,3))}${txt('新材料 · 资料前观察',t(3,1))}${txt('风格 · 资料后独答',t(3,2))}</details>`
+ }).join('')}</details>`
+}
+function allowReason(x){
+ const d=x.draft;
+ return d?.live&&!d.forced&&d.question===d.raw&&d.reviewed&&!protect(d)
+}
+
+
 function finishBody(x){
  const {i}=x,final=i===3;
  const decisions=x.decisions.filter(t=>t.i===i);
@@ -4886,12 +4930,12 @@ function finishBody(x){
  <p>${final?'同一批 40 人完成两项任务，资料前的风格判断单独保留。两段小提琴选段来自同一作品，需排查熟悉效应。':'回看每轮作答，逐人核对仍说不清和未交的情形。下一课不向全班公布答案。'}</p>
  ${x.log.filter(l=>l.i===i).map(l=>`<h3>${l.title} · 40 人</h3>${tally(l.arr)}${list40(l.arr)}`).join('')}
  ${coverage40(x)}${decisions.map(t=>`<details><summary>${t.sample} · ${esc(t.focus)} · ${t.decision}</summary>${txt(t.source,t.input)}${t.raw?txt('模型原问',t.raw):''}${txt('教师核定',t.question)}${txt('依据',t.why)}</details>`).join('')}
- ${final?`<h3>四课时记录</h3><p>已留存 ${x.log.length*40} 个作答位置，含缺答。按每人编号追踪，教师选择另外记录。导出只包含本次模拟。</p><p>${esc(cases[0].freshInfo)} ${esc(cases[1].freshInfo)}</p>`:''}
+ ${final?`${evidence40(x)}<h3>四课时记录</h3><p>已留存 ${x.log.length*40} 个作答位置，含缺答。按每人编号追踪，教师选择另外记录。导出只包含本次模拟。</p><p>${esc(cases[0].freshInfo)} ${esc(cases[1].freshInfo)}</p>`:''}
  <p>同一批虚构回应按预设顺序出现，切换教法不会改写答案。各项数量只用于检查流程，不能据此推断学习效果。</p>`
 }
 
 function paint(top=true){
- stopRoom();
+ stopRoom();startInterval();
  const x=current(),{i,r}=x,info=roomData(x),{review,end,final}=info;
  const stages=final?finalNames:units;
  const windowPlan=final?['00–14','14–25','25–37','37–40']:['00–08','08–19','19–28','28–37','37–40'];
@@ -4934,19 +4978,21 @@ function finishPlay(a){
  delete a._start;delete a._played;if(!ms)return;
  const x=current();x.plays.push({i:x.i,r:x.r,phase:x.view,id:a.dataset.song,ms,rate:a.playbackRate,end:a.currentTime,fullDuration:a.duration});save()
 }
-function stopRoom(){box.querySelectorAll('audio').forEach(a=>{finishPlay(a);cancelWait(a);a.pause();a.onplaying=null;a.onpause=null})}
+function stopRoom(){stopInterval();box.querySelectorAll('audio').forEach(a=>{finishPlay(a);cancelWait(a);a.pause();a.onplaying=null;a.onpause=null})}
 function status40(t){const n=box.querySelector('.status40');if(n)n.textContent=t}
 function advance(x){
  const {ids,end,review,final,question}=roomData(x),{i,r}=x;
  if(end&&final)return download40(x,'csv');
  if(!allPlayed(x,ids))return status40('请先分别播放本步录音。');
  if(review&&protect(x.draft)&&!x.draft.forced&&x.draft.question.trim()===x.draft.raw.trim())return status40('候选有风险，请改写或弃用。');
- if(review&&(!x.draft.reviewed||!x.draft.question.trim()||!x.draft.why.trim()))return status40('请填写问题和取舍依据，并确认审核。');
+ if(review&&(!x.draft.reviewed||!x.draft.question.trim()||(!x.draft.why.trim()&&!allowReason(x))))return status40('请填写问题和取舍依据，并确认审核。');
  stopRoom();
  if(end){x.i++;x.r=0;x.view='listen'}
  else if(review){
   const d=x.draft;
-  d.decision=d.forced?'弃用，转教材':all.arm||d.alternate&&!d.live?'教师拟问':d.question===d.raw?'采用':'改写';
+  if(allowReason(x)&&!d.why.trim())d.why='教师确认 · '+checkItems(d);
+  noteEffort(x,d);
+  d.decision=d.skip?'教师直接提问':d.historyFail&&!d.alternate?'转教材':d.forced?'弃用，转教材':all.arm||d.alternate&&!d.live?'教师拟问':d.question===d.raw?'采用':'改写';
   x.decisions.push(d);x.draft=null;x.r++;x.view='listen'
  }else{
   x.log.push({i,r,question,title:(final?finalNames:units)[r],arr:roster(i,r)});
@@ -4956,20 +5002,37 @@ function advance(x){
  x.heard=[];save();paint()
 }
 function restoreTeacher(x,reason){
- const d=x.draft;
+ stopRoom();const d=x.draft;
  d.forced=true;d.rejected=d.raw;d.rejectedScore=d.score;d.rejectedSource=d.source;
  d.source='教材备用任务';d.question=prompts[x.i][x.r+1];d.why=reason;d.score=null;d.reviewed=false;
  x.heard=[];save();paint()
 }
+function refine40(input){
+ const {lesson,phase,focus,axis,reply}=input;
+ let extra='';
+ if(lesson===0&&phase===1){
+  const action={tempo:'跟拍，体会两拍要隔多久',fade:'听同一句强弱怎样走',touch:'听同一句相邻音怎样接起来'}[axis];
+  extra='学生已经给了情感词，不需要重新想一个词。钢琴与原作交替听。直接在 question 中写出核对原作的具体听法（'+action+'），用它把原先的情感描述说具体。'
+ }
+ if(lesson===0&&focus==='explain'&&/字|快|急|赶|拍/.test(reply)&&axis==='tempo')extra='学生可能把每拍字数当成速度。question 本身要让学生注意拍与拍相隔的时间，联系自己的情感判断。仅说轻拍、声音怎样支持判断仍然太宽。';
+ if(lesson===1&&phase===1)extra='question 指明两段同一个听法，联系表演。card 必须是一个普通中文字符串，内含两句完整的话，不能是数组或对象。';
+ if(lesson===1&&focus==='parallel')extra='question 只给一项容易做的听法，承接原话，别再比较音的个数。';
+ if(lesson===1&&focus==='explain')extra='在 question 中回应学生提到的甲乙两条线索，要求解释两段声音组织各自的表演用途。不要只问一首。';
+ if(lesson===2&&focus==='explain')extra='只要求用听清的一点解释心情，不提示任何具体情绪或力度。';
+ if(lesson===2&&focus==="place")extra="动作的触发条件必须是学生自己觉得有变化的那一处。不要改成找到旋律重现的起点。";
+ if(lesson===2&&focus==="sound")extra="question 明确要求甲和乙对应位置放在一起听。沿用学生选的那一句，描述两次的声音，不问理由。";
+ return extra?{...input,intent:input.intent+' '+extra}:input
+}
+
 async function real(x){
  if(!teacherBridge||all.arm||x.view!=='review'||busy||x.draft.live||x.draft.forced)return;
- stopRoom();
  const {i,r,draft:d}=x,f=d.code||archive[i][r].focus;
  if(f==='ready')return;
  const a={...archive[i][r],focus:f,student:d.input,requirement:d.requirement},follow=!['mood','name','vague'].includes(f);
  const original=x.log.find(l=>l.i===i&&l.r===0).arr.find(t=>t.id===d.sample).answer;
  if(!original)return status40('这条记录没有初答，请改由教师追问。');
- const input={lesson:i,kind:['explain','sound'].includes(a.focus)?1:0,phase:follow?4:1,first:original,focus:a.focus,intent:a.requirement,evidence:a.evidence,axis:'tempo',usedPair:!i&&!!x.decisions.find(t=>t.i===0&&t.score),reply:a.student,basis:r?'复听回应':'初听回答',factsShown:i===1&&r>0,gap:a.focus==='place'?0:1,question:x.log.at(-1).question};
+ const input=refine40({lesson:i,kind:['explain','sound'].includes(a.focus)?1:0,phase:follow?4:1,first:original,focus:a.focus,intent:a.requirement,evidence:a.evidence,axis:'tempo',usedPair:!i&&!!x.decisions.find(t=>t.i===0&&t.score),reply:a.student,basis:r?'复听回应':'初听回答',factsShown:i===1&&r>0,gap:a.focus==='place'?0:1,question:x.log.at(-1).question});
+ stopRoom();
  const ctrl=busy=new AbortController(),start=performance.now(),timer=setTimeout(()=>ctrl.abort(),8000);
  box.querySelectorAll('button,input,textarea,select').forEach(n=>n.disabled=true);status40('正在生成候选，8 秒后转教材。');
  try{
@@ -4978,26 +5041,27 @@ async function real(x){
   const b=await res.json();if(b.bars){b.arrangement='piano-3';await playPair(b)}
   if(ctrl.signal.aborted||performance.now()-start>8000)throw Error();
   b.readyMs=Math.round(performance.now()-start);
-  x.attempts.push({i,r,input,output:b});x.draft={...newDraft(x,b),input:d.input,sample:d.sample,focus:d.focus,code:f,requirement:d.requirement,alternate:d.alternate};x.heard=[];save();paint()
+  x.attempts.push({i,r,input,output:b});x.draft={...newDraft(x,b),requirement:input.intent,input:d.input,sample:d.sample,focus:d.focus,code:f,alternate:d.alternate};x.heard=[];save();paint()
  }catch(e){
-  const reason=ctrl.signal.aborted?'生成超出 8 秒试排上限':'生成或播放准备失败';
+  const reason=ctrl.signal.aborted?'生成超出 8 秒试排上限':/^接口未完成 [0-9]{3}$/.test(e.message)?e.message:'生成或播放准备失败';
+  Object.assign(x.draft,{raw:'',score:null,card:'',time:0,source:'实时请求失败',model:'',reason:'',historyFail:false});
   x.attempts.push({i,r,input,reason,ms:Math.round(performance.now()-start)});
   restoreTeacher(x,reason)
- }finally{clearTimeout(timer);busy=null}
+ }finally{clearTimeout(timer);busy=null;x.waitMs=(x.waitMs||0)+Math.round(performance.now()-start);save();startInterval()}
 }
 function download40(x,kind){
  stopRoom();
  if(kind==='json')return saveJSON('四课时模拟-'+role(),{条件:role(),性质:'40 人固定虚构输入，无学生实测',...x});
- const rows=[['性质','条件','课次','步骤','编号','组别','小组发言席','模拟回应','脚本分类','当时问题','采用来源','决定','模型原问','选择依据','触发回应','响应毫秒','本步播放累计秒（同轮共享）']];
+ const rows=[['性质','条件','课次','步骤','编号','组别','小组发言席','模拟回应','脚本分类','当时问题','采用来源','决定','模型原问','选择依据','触发回应','响应毫秒','本步播放累计秒（同轮共享）','审核页前台秒（同轮共享）','请求等待秒（同轮共享）','提示版本']];
  for(const l of x.log){
   const d=x.decisions.find(t=>t.i===l.i&&(t.withdraw?l.r===3:t.r+1===l.r));
   const ms=x.plays.filter(t=>t.i===l.i&&t.r===l.r&&t.phase==='listen').reduce((v,t)=>v+t.ms,0);
-  for(const v of l.arr)rows.push(['虚构试排',role(),l.i+1,l.title,v.id,v.group,v.substitute?'替补 '+v.substitute:v.rep?'是':'',v.answer,labels40[v.c],l.question,d?.source||'教材',d?.decision,d?.raw,d?.why,d?.sample,d?.time,(ms/1000).toFixed(2)])
+  for(const v of l.arr)rows.push(['虚构试排',role(),l.i+1,l.title,v.id,v.group,v.substitute?'替补 '+v.substitute:v.rep?'是':'',v.answer,labels40[v.c],l.question,d?.source||'教材',d?.decision,d?.raw,d?.why,d?.sample,d?.time,(ms/1000).toFixed(2),d?.visibleReviewMs==null?'':(d.visibleReviewMs/1000).toFixed(2),d?.modelWaitMs==null?'':(d.modelWaitMs/1000).toFixed(2),d?.promptVersion])
  }
  const csv=rows.map(l=>l.map(v=>{let s=String(v??'');if(/^[\\s]*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}).join(',')).join('\r\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));a.download='四课时模拟-'+role()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
-function close40(){if(busy)return;stopRoom();box.close();box.replaceChildren();history.replaceState(null,'','#teach');cast=false}
+function close40(){if(busy)return;stopRoom();save();box.close();box.replaceChildren();history.replaceState(null,'','#teach');cast=false}
 function open40(){
  if(box.open||pendingAI)return;haltAuto();pause();if(mode!=='teach')go('teach');
  history.replaceState(null,'','#class');box.showModal();paint()
@@ -5018,18 +5082,25 @@ box.addEventListener('click',e=>{
  if(a==='cast'){cast=!cast;return paint()}
  if(a==='next')return advance(x);
  if(a==='generate')return real(x);
+ if(a==='direct40'){
+  stopRoom();const d=x.draft;
+  d.skip=true;d.forced=true;d.reviewed=false;
+  d.question=d.alternate?d.question:prompts[x.i][x.r+1];d.why=ways[d.code||archive[x.i][x.r].focus];
+  Object.assign(d,{source:'教师直接提问',raw:'',card:'',model:'',score:null,time:0,reason:'',requirement:'',historyFail:false});
+  x.heard=[];save();return paint()
+ }
  if(a==='fallback')return restoreTeacher(x,'候选与本轮目标不符，回到原作核对。');
  if(a==='withdraw'){
   stopRoom();const d=x.draft;
-  x.decisions.push({...d,withdraw:true,source:'撤去支持',rejectedSource:d.source,rejectedScore:d.score,score:null,decision:'撤去追问',question:prompts[x.i][0],why:'结束集体追问，各自复听并保留原判断。'});
+  noteEffort(x,d);x.decisions.push({...d,withdraw:true,source:'撤去支持',rejectedSource:d.source,rejectedScore:d.score,score:null,decision:'撤去追问',question:prompts[x.i][0],why:'结束集体追问，各自复听并保留原判断。'});
   x.draft=null;x.r=3;x.heard=[];x.view='listen';save();return paint()
  }
  if(a==='arm0'||a==='arm1'){stopRoom();all.arm=Number(a.at(-1));save();return paint()}
  if(a==='reset'&&confirm('仅清除当前教法的模拟记录，重新开始四节课？')){stopRoom();all.sets[all.arm]=fresh();save();return paint()}
- if(a==='download'){download40(x,'json')}
+ if(a==='download'){download40(x,'json');startInterval()}
 });
-window.addEventListener('pagehide',stopRoom);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stopRoom()});
+window.addEventListener('pagehide',()=>{if(box.open){stopRoom();save()}});
+document.addEventListener('visibilitychange',()=>{if(!box.open)return;if(document.hidden){stopRoom();save()}else startInterval()});
 window.addEventListener('hashchange',()=>{if(location.hash==='#class')open40();else if(box.open&&!busy){stopRoom();box.close();cast=false}});
 if(location.hash==='#class')open40()
 })();
