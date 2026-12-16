@@ -4737,13 +4737,19 @@ function roster(i,r){
   const group=Math.ceil(id/5),rep=i<3&&(lead||(group!==Math.ceil(plans[i][3]/5)&&k%5===(group+i+r)%5));
   return {id:sid(id),group,rep,lead,c,answer}
  })
- // A missing response is never imputed. Rotate to another present member in that group.
- for(const v of seats){
-  if(v.rep&&!v.c){
-   v.rep=false;const other=seats.find(t=>t.group===v.group&&t.c);
-   if(other){other.rep=true;other.substitute=v.id}
+ // The selected example can be followed for three turns. Rotate the other groups
+ // by actual opportunities so that skipped turns and substitutions count correctly.
+ if(i<3&&r<3){
+  const counts=new Map();
+  for(const l of current().log)for(const a of l.arr)if(l.i<3&&l.r<3&&a.rep)counts.set(a.id,(counts.get(a.id)||0)+1);
+  for(let g=1;g<=8;g++){
+   const table=seats.filter(v=>v.group===g);
+   table.sort((a,b)=>(counts.get(a.id)||0)-(counts.get(b.id)||0)||Number(b.rep)-Number(a.rep)||a.id.localeCompare(b.id));
+   const pick=table.find(v=>v.lead)||table[0],speaker=pick.c?pick:table.find(v=>v.c);
+   table.forEach(v=>v.rep=v===speaker);
+   if(speaker&&speaker!==pick)speaker.substitute=pick.id
   }
- }
+ }else seats.forEach(v=>v.rep=false);
  return seats
 }
 const lessonCount=i=>i===3?3:4;
@@ -4804,7 +4810,7 @@ function alternatives(x,v){
  return focus
 }
 function chooseVoice(x,id){
- const v=roster(x.i,x.r).find(z=>z.id===id&&z.rep&&z.c);
+ const v=x.log.at(-1).arr.find(z=>z.id===id&&z.rep&&z.c);
  if(!v||v.id===x.draft.sample)return;
  stopRoom();
  const f=alternatives(x,v);
@@ -4834,14 +4840,14 @@ function protect(d){
 
 
 function reviewBody(x){
- const {i,r,draft:d}=x,a=archive[i][r],arr=roster(i,r);
+ const {i,r,draft:d}=x,a=archive[i][r],arr=x.log.at(-1).arr;
  const action=d.code&&!['name','mood','vague'].includes(d.code)?'调整一次复听提示':i===0&&!r?'拟写对照旋律':i===1&&!r?'拟定比较问题与资料':'调整一次复听提示';
  const direct=all.arm||d.forced||d.alternate&&!d.live;
  return `<h2>${d.focus}</h2>
  ${txt('第 '+Math.ceil(Number(d.sample.slice(1))/5)+' 组 · '+d.sample+' 的原话',d.input)}
  <p class="support">${esc(ways[d.code||a.focus])}</p>
  ${samplePanel(x,d,arr)}<p>本轮只跟进这一条回应。其他组中，已能解释的学生保留原判断，未定位的学生先指认，未交的单独确认。</p>
- <details><summary>八组轮流发言 · 查看其他回应</summary>${lines(arr.filter(t=>t.rep))}<p>每组五人，各自在纸上作答。轮换发言人，当前选中的小组连续跟进同一位学生。保留缺答，避免用小组发言代替个人记录。</p></details>
+ <details><summary>八组轮流发言 · 查看其他回应</summary>${lines(arr.filter(t=>t.rep))}${coverage40(x)}<p>每组五人，各自在纸上作答。轮换发言人，当前选中的小组连续跟进同一位学生。保留缺答，避免用小组发言代替个人记录。</p></details>
  ${list40(arr)}
  <hr><h3>${direct?'教师组织复听':action}</h3><p class="muted">${esc(d.source)}${d.time?' · '+(d.time/1000).toFixed(2)+' 秒'+(d.live?'':'（历史就绪时间）'):''}</p>
  ${d.raw?txt('模型原问 · 仅供审核',d.raw):''}${protect(d)?txt('需修改',protect(d)):''}
@@ -4862,10 +4868,16 @@ function listenBody(x,info){
  ${i===0&&r===1&&info.score?'<p>甲、乙是教材原声。钢琴是课堂辅助片段，请最后回到原声。</p>':''}
  ${instruments(x,info)}
  ${cast?'':`<p class="support">${final?agenda[3]:r===0?agenda[i]:last.withdraw?'撤去提示，各自回听，保留自己的判断。':'全班复听，用指认、轻拍或哼唱补充原话，最后一次才写修订句。掌握得较快的同学可保留不同解释。'}</p>
+ ${!final?'<details><summary>重播时怎样控制时间</summary><p>先保留每人的初答和修订。如果要完整重播，八组照常各交一条，课堂只读两条有分歧的回答，其余课后整理，可少用约一分钟。最后一轮取消重复汇报。两班使用相同安排。</p></details>':'<p>按统一要求播放，个人先交卷再揭示资料或进入回看。若设备中断，保留异常说明，两班按同一预案补播。</p>'}
  ${i===1&&!r?'<p>先留存两段的声音观察，再发资料。初听阶段不要公布作品背景。</p>':''}
  ${!final&&r?txt('本轮材料来源',last.source+' · '+last.decision):''}
  ${!final&&!r?'<p class="muted">8 组 × 5 人。先个人作答，再用 8 份发言样本决定全班复听重点。其他回应留在纸上。</p>':''}
  ${final?'<p>不展示范例或同伴答案，不提供 AI 和教师反馈。两项任务全部结束后再回看。</p>':''}`}`
+}
+function coverage40(x){
+ const seen=new Set(x.log.flatMap(l=>l.i<3&&l.r<3?l.arr.filter(a=>a.rep&&a.answer).map(a=>a.id):[]));
+ const left=Array.from({length:40},(_,j)=>sid(j+1)).filter(id=>!seen.has(id));
+ return txt('累计进入小组样本 · '+seen.size+' / 40 人',left.length?'尚未轮到或缺答，后续轮换优先核对 '+left.join('、'):'每人至少一次进入小组样本。全班共同复听，教师只追问选中的回应。')
 }
 function finishBody(x){
  const {i}=x,final=i===3;
@@ -4873,7 +4885,7 @@ function finishBody(x){
  return `<h2>${final?'独立练习已结束':'撤去提示，保留每个人的回答'}</h2>
  <p>${final?'同一批 40 人完成两项任务，资料前的风格判断单独保留。两段小提琴选段来自同一作品，需排查熟悉效应。':'回看每轮作答，逐人核对仍说不清和未交的情形。下一课不向全班公布答案。'}</p>
  ${x.log.filter(l=>l.i===i).map(l=>`<h3>${l.title} · 40 人</h3>${tally(l.arr)}${list40(l.arr)}`).join('')}
- ${decisions.map(t=>`<details><summary>${t.sample} · ${esc(t.focus)} · ${t.decision}</summary>${txt(t.source,t.input)}${t.raw?txt('模型原问',t.raw):''}${txt('教师核定',t.question)}${txt('依据',t.why)}</details>`).join('')}
+ ${coverage40(x)}${decisions.map(t=>`<details><summary>${t.sample} · ${esc(t.focus)} · ${t.decision}</summary>${txt(t.source,t.input)}${t.raw?txt('模型原问',t.raw):''}${txt('教师核定',t.question)}${txt('依据',t.why)}</details>`).join('')}
  ${final?`<h3>四课时记录</h3><p>已留存 ${x.log.length*40} 个作答位置，含缺答。按每人编号追踪，教师选择另外记录。导出只包含本次模拟。</p><p>${esc(cases[0].freshInfo)} ${esc(cases[1].freshInfo)}</p>`:''}
  <p>同一批虚构回应按预设顺序出现，切换教法不会改写答案。各项数量只用于检查流程，不能据此推断学习效果。</p>`
 }
@@ -4896,7 +4908,7 @@ function paint(top=true){
  <section class="phase40">
  <div class="step40">第 ${i+1} 课　${cast?'聆听':plans[i][2]+'　·　'+windowPlan[active]+' 分钟'}</div>
  ${!cast?`<h1>${plans[i][1]}</h1><div class="rail40">${stages.map((s,j)=>`<span class="${active===j?'now':''}">${s}</span>`).join('')}</div>`:''}
- ${review?`<h3>教师审核 · ${stages[r]}回应</h3>${tally(roster(i,r))}`:''}
+ ${review?`<h3>教师审核 · ${stages[r]}回应</h3>${tally(x.log.at(-1).arr)}`:''}
  ${end?finishBody(x):review?reviewBody(x):listenBody(x,info)}
  </section></div>
  <footer><div class="status40" role="status">${!access?'本机保存失败，请导出。':''}</div>
