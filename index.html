@@ -2795,7 +2795,7 @@ function help(){
  showDlg('使用说明',`<p>这是教师演示版。请用虚构回答练习，不要填写姓名、学号或真实学生资料。这里的练习不用于正式测评。</p>
  <div class="line">${link('sources',icon('music',17)+'录音与出处')}${link('records',icon('archive',17)+'查看记录')}</div>
  <h3>天山之音</h3><p>教师用单元作品组织比较，先听再给资料。课堂练习与独立评价分开。单元只用教材原声。点曲名旁的播放键，手机上点“⋯”可重播或前后跳转，点击“完整录音”可听全曲。如需另选配盘，请展开“教材与录音设置”。风格辨识要结合真实表演和可靠背景。可在“记录汇总”查看多轮回答。</p><h3>听辨作答</h3><p>独立聆听，记录位置和解释。风格题先比较再看资料。四组练习可跳转、回看和导出。页面空白处按空格播放或暂停，按 M 标记，聚焦进度条后用方向键定位。用 Tab 切换控件，按回车操作按钮。右上角可进入投屏视图，按 Esc 退出。播放次数统计每次启动，包含暂停后继续。停留时间仅作界面参考。</p>
- <h3>教学策略</h3><p>点“对照两班做法”可以查看同一初答下的两种教法。点顶部教学方式可切换班级，各自保留进度。先选情感比较或风格辨识，课堂中根据每次回答决定是否反馈。《在那银色的月光下》专练反馈。逐步示范可连播，动手演练可选择困难、改写问题、弃用候选、重听、换材料或跳过生成。常规教学与独立换曲均不调用 AI。演练使用内置教材原声。投屏只显示学生任务，审核和回看时关闭投屏。</p><h3>人工试评</h3><p>选择本页作答或虚构例子。每项按四级规则判断，两次分别填写，再核对分歧。仅模拟同机交接。正式研究需另外独立分发去标识的材料，统一播放程序、训练评分人员、保护原始分。</p>
+ <h3>教学策略</h3><p>点“对照两班做法”可以查看同一初答下的两种教法。点顶部教学方式可切换班级，各自保留进度。先选情感比较或风格辨识，课堂中根据每次回答决定是否反馈。《在那银色的月光下》专练反馈。逐步示范可连播。点击模拟回答旁的菜单，可以试试学生仍然听不出、只找到位置或已经能解释时怎样调整。动手演练可选择困难、改写问题、弃用候选、重听、换材料或跳过生成。常规教学与独立换曲均不调用 AI。演练使用内置教材原声。投屏只显示学生任务，审核和回看时关闭投屏。</p><h3>人工试评</h3><p>选择本页作答或虚构例子。每项按四级规则判断，两次分别填写，再核对分歧。仅模拟同机交接。正式研究需另外独立分发去标识的材料，统一播放程序、训练评分人员、保护原始分。</p>
  <h3>隐私与退出</h3><p>公开演示不上传作答。仅限教师版点击生成后，DeepSeek 才会收到当前虚构回答、教学任务及教材要点，再次追问还包含课堂提问和复听回应。录音和评分不发送。请在使用后关闭教师版终端窗口。输入会自动保存在本浏览器，刷新后恢复。在“记录”中选择“归档并新建”，即可保留本轮回答并开始下一轮。共用设备演示结束请导出后删除全部。另选的本机音频不上传，刷新后恢复内置录音。导出的 JSON 由使用者自行保管。请勿输入任何个人信息或上传学生材料。托管站点 GitHub Pages 会记录访问 IP，详见 <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener">官方说明</a>。</p>`)
 }
 
@@ -2977,7 +2977,7 @@ function compareRoutes(x){
    [teachingQuestion({i,lastNeed:'name'}),teachingQuestion({i,group:1})],
    '能说出两处声音后，再问这些声音怎样配合表演。'],
   [['AI 保留学生的判断，拟一句追问。教师核对问题是否只问依据。','教师重放两次收尾，直接追问学生的依据。'],
-   [giveCue({i,lastNeed:'explain',changes:[],first:reference}),'你说乙更舍不得，哪一个声音让你这么想？'],
+   [giveCue({i,lastNeed:'sound',changes:[],first:reference}),'你说乙更舍不得，哪一个声音让你这么想？'],
    '若学生已说清声音与感受的联系，就撤去提示。']
  ];
  const rows=(v===1?other:examples)[i];
@@ -3119,13 +3119,13 @@ function pills(items,active,key){
 const commonFacts='《赛乃姆》是维吾尔族歌舞音乐。《歌唱吧，我的库木孜》是柯尔克孜族民歌，采用库木孜弹唱。';
 const outline=[
  {label:'情感比较',title:'青春舞曲',goal:'同一句歌词，两次唱出的心情一样吗？',aim:'区分自己的感受与音乐的表达。请学生定位同一句，听速度等特点怎样参与情感表达。',first:'两段音乐都很欢快。',self:'我听着想跟着跳。',alt:'我听到后面还是一样欢快，说不出哪里变了。',ready:'我听到开头同一句，甲的拍点隔得开，欢快里有些轻松。乙的拍点靠得更近，听着有点迫不及待。',plan:'根据“欢快”写一段可以哼唱的钢琴旋律，让开头的动机再出现。先同原作比较整体感受，再回到两版原声的同一句听拍点。',evidence:'核对教材第 52 页两段原速录音，找一处可以对照的相同唱句。',transfer:'请分别说说自己的感受和音乐表达的情感。指出一处位置，描述前后听到的声音怎样支持你的判断。'},
- {label:'风格辨识',title:'歌舞与弹唱',goal:'这两首歌听起来有什么不同？你可以比较节奏，也可以比较伴奏。',aim:'比较真实录音中的典型特点，再联系表演形式或用途。允许同一种听法得到不同解释。',first:'听起来都挺欢快的，风格应该一样吧？',self:'我想知道欢快的两首歌是不是一个风格。',alt:'甲是维吾尔族的，乙是柯尔克孜族的。',ready:'甲有一组节奏一次次回来，能接着做舞步。乙的拨弦跟着歌声的分句走。我是听它们怎样配合表演来比较的。',plan:'先按同一方面听两首作品，拟一个不预告答案的比较问题。依据教材只写两句表演背景，留给学生自己解释。',evidence:'第 50、51 页记有歌舞与弹唱的背景。教师先定位两段中的相应乐句，核实听到的特点后再补充。',transfer:'先各写一处声音表现。读资料后，按同一方面比较两段，解释其中一项特点怎样配合表演。'},
+ {label:'风格辨识',title:'歌舞与弹唱',goal:'两首歌的节奏或伴奏听起来有哪些相同或不同？',aim:'比较真实录音中的典型特点，再联系表演形式或用途。允许同一种听法得到不同解释。',first:'听起来都挺欢快的，风格应该一样吧？',self:'我想知道欢快的两首歌是不是一个风格。',alt:'甲是维吾尔族的，乙是柯尔克孜族的。',ready:'甲有一组节奏一次次回来，能接着做舞步。乙的拨弦跟着歌声的分句走。我是听它们怎样配合表演来比较的。',plan:'先按同一方面听两首作品，拟一个不预告答案的比较问题。依据教材只写两句表演背景，留给学生自己解释。',evidence:'第 50、51 页记有歌舞与弹唱的背景。教师先定位两段中的相应乐句，核实听到的特点后再补充。',transfer:'先各写一处声音表现。读资料后，按同一方面比较两段，解释其中一项特点怎样配合表演。'},
  {label:'反馈调整',title:'在那银色的月光下',goal:'这段旋律再出现时，你听出了怎样的心情？能把那一句放给大家听吗？',aim:'用 A 段与再现段练习逐步撤去帮助。遇到定位困难先让学生指认，已有证据再追问联系。',first:'我觉得变了，但我找不到是哪里。',self:'我听得有些舍不得。',alt:'乙最后一句听来更舍不得。',ready:'两次收尾像在说同一句话。乙落在最后一个字上的时间长，像一句话还舍不得讲完。',plan:'只给一个可以完成的再听动作。不替学生说出位置、情感或变化方向。',evidence:'第 53 页，核对同一独唱的 A 段与再现段，保留学生选择的位置。',transfer:'请说出一处你听到的变化，分别描述前后音乐的情感特点，再用具体声音说明理由。'}
 ];
 const issues={
  personal:'只说了自己的感受',vague:'情感描述笼统',flat:'说不清变化',mood:'用情绪代替风格',name:'只报名称或调式',
  place:'还找不到位置',sound:'已定位，缺声音细节',parallel:'缺同一方面的比较',explain:'有线索，缺解释',
- redo:'重新选材或改问法',ready:'已能独立解释',time:'时间到，保留困难'
+ redo:'重新选材或改问法',ready:'已有依据，撤去提示',time:'时间到，保留困难'
 };
 const ways={
  personal:'先区分体验与作品表达，不急着生成音乐。',vague:'让学生比较同一个情感词能否描述不同的声音。',flat:'先让学生感受主题回返，再找原作中的对应位置。',mood:'从两段同一方面的声音来检验“情绪相近”的判断。',name:'暂时放下族名，用录音与表演资料解释。单凭调式无法判断地域。',
@@ -3134,7 +3134,7 @@ const ways={
 const stages={hear:'初听',choose:'判断',prepare:'备课',audit:'审核',observe:'听辨',compare:'比较',assess:'再判断',cue:'反馈',revise:'修订',solo:'换曲',explain:'独答',finish:'回看'};
 const axes={tempo:'同谱变速',touch:'同谱改变断连',fade:'同谱改变力度'};
 const allBars={tempo:'1353 5500 6543 2200 1353 4321 5671 1000',touch:'1350 3560 5310 4320 1350 2460 5720 1000',fade:'1350 5310 6540 4320 1350 6540 5310 1000'};
-const initials=[['vague','flat'],['mood','name'],['place','explain']];
+const initials=[['vague','flat'],['mood','name'],['place','sound']];
 let undoExamples={},books={},finishedBooks=[],guides={},arm=0,showing=teacherBridge?-1:0,autoOn=false,autoToken=0,concert=0;
 let histories={},legacy=[],autoTimer;
 const newLessons=()=>cases.map(c=>({scheme:'mountain-v1',step:0,first:c.firsts[0],group:0,kind:0,plays:{},heard:{},log:[],drafts:[]}));
@@ -3178,22 +3178,23 @@ function enter(x,to){
    const dest=undoExamples[lessonKey()]??=[];
    dest.push(x._before);if(dest.length>50)dest.shift();delete x._before
  }
- pause();x.stage=to;x.seq++;x.heard={};x.answer='';x.reason='';x.checked=false;x.checks=[];x.decision='';
+ pause();x.stage=to;x.replyCase=guided()&&((to==='solo'&&x.unresolved)||(to==='explain'&&x.soloCase===1))?1:0;x.seq++;x.heard={};x.answer='';x.reason='';x.checked=false;x.checks=[];x.decision='';
  if(to==='choose'&&!guided())x.need='';
  if(to==='assess'){
-  x.need=guided()?(x.changes.at(-1).stage==='compare'?'explain':x.lastNeed==='place'?(x.i===1?'parallel':'sound'):x.lastNeed==='sound'&&x.i===2?'explain':x.lastNeed==='personal'?(x.i?'explain':'vague'):'ready'):''
+  x.need=guided()?nextDifficulty(x):''
  }
  reshow()
 }
 function initialOptions(x){
- const choices=[['personal','vague','flat','place','explain'],['mood','name','place','parallel','explain'],['place','sound','explain']][x.i];
+ const choices=[['personal','vague','flat','place','sound','explain'],['mood','name','place','parallel','explain'],['place','sound','explain']][x.i];
  return [...choices,'ready']
 }
-function laterOptions(x){return [...(x.i<2&&!x.changes.some(t=>t.stage==='compare')?initials[x.i]:[]),'place',x.i===1?'parallel':'sound','explain',...(x.i===2?[]:['redo']),'ready','time']}
+function laterOptions(x){return [...(x.i===0?['personal']:[]),...(x.i<2&&!x.changes.some(t=>t.stage==='compare')?initials[x.i]:[]),'place',x.i===1?'parallel':'sound','explain',...(x.i===2?[]:['redo']),'ready','time']}
 function giveCue(x){
+ const changed=anotherCue(x);if(changed&&changed!==x.lastPrompt)return changed;
  const style=x.i===1;
- if(x.lastNeed==='explain'&&x.i===2&&lastAnswer(x).includes('拖得久'))return '你说“拖得久一点”。把两个句尾连起来听，你想用这个细节说明怎样的情感？';
- return ({personal:'如果说的是音乐本身，你会怎么形容它？',place:'再听一次，听到你想说的那一句时举一下手。',sound:'请把刚才指出的那一句和前一次连起来听，哪个声音细节引起了你的注意？',parallel:'刚才你在第一首里注意到了什么？再到第二首里找一找，听起来一样吗？',explain:style?'你刚才听到的那一句，是怎样配合舞蹈或歌唱的？':x.i===2?'把这句和前一次的唱法比一比。你听到了什么，才有这样的感觉？':'在你选的同一句里，听到的声音和你说的情感有什么联系？'})[x.lastNeed]||'你会用哪一处声音来解释自己的判断？'
+ if(x.lastNeed==='explain'&&x.i===2&&lastAnswer(x).includes('拖得久一点'))return '两个句尾连起来听，刚才说的“拖得久一点”让你听出了怎样的心情？';
+ return ({personal:'如果说的是音乐本身，你会怎么形容它？',place:'再听一次，听到你想说的那一句时举一下手。',sound:'请把刚才指出的那一句和前一次连起来听，哪个声音细节引起了你的注意？',parallel:'甲乙各选一句。只听伴奏，它们是怎样接着往下走的？',explain:style?'结合资料，你选的那一句怎样配合舞步或歌唱？':x.i===2?'把这句和前一次的唱法比一比。你听到了什么，才有这样的感觉？':'在你选的同一句里，听到的声音和你说的情感有什么联系？'})[x.lastNeed]||'你会用哪一处声音来解释自己的判断？'
 }
 function teachingQuestion(x){
  if(x.group)return x.i===1?'再听刚才选的两句。你听到的节奏或伴奏，怎样配合舞蹈或歌唱？':'跟着甲、乙同一句打拍，你会怎样用拍点来解释两段音乐的情感？';
@@ -3205,13 +3206,67 @@ function planFor(x,fb){
  if(x.group)return x.i===1?'按教材第 53 页组织比较。先听录音，记录观察后发放两班相同的基础资料。':cases[x.i].common;
  return x.i===1&&x.lastNeed==='name'?'不再问族名。用核实的作品资料拟一句让学生联系声音和表演用途的问题。':outline[x.i].plan
 }
+// A simulated response is selected by the teacher. Only scripted examples have a suggested next step.
+function answerChoices(x){
+ if(isSolo(x))return [
+  ['示例作答','', ''],
+  ['换曲后仍说不清',x.stage==='explain'?'我知道资料说的两种表演了，但还说不出听到的声音和它们有什么关系。':x.i===1?'两段有点不一样，具体哪里不一样我没听清。':'我有一点感觉，但还找不到能说明它的那一句。','']
+ ];
+ const style=x.i===1;
+ return [
+  ['按示例继续','',''],
+  ['仍找不到位置',style?'我听着有区别，但两段里我都找不到哪一句。':'我再听了一遍，还是指不出是哪一句。','place'],
+  ['只找到位置',cases[x.i].loc,style?'parallel':'sound'],
+  [style?'没按同一方面比较':'有线索，缺解释',style?'我注意到甲的节奏一直重复，乙有一种拨弦的声音。':x.i===2?'乙收尾那个字好像拖得久一些。我说不清这和心情有什么关系。':'开头同一句，甲的拍子隔得远，乙挨得近。我还说不清是什么心情。',style?'parallel':'explain'],
+  ...(style?[['已比较，缺文化联系','我听的是伴奏怎么接着走。甲的一组节奏反复出现，乙的拨弦跟着唱句停连。我不懂这和表演有什么关系。','explain']]:[]),
+  ['已经能解释',outline[x.i].ready,'ready']
+ ]
+}
+function responseExample(x,sample){
+ const list=answerChoices(x),k=x.replyCase||0;
+ const label=isSolo(x)?'模拟独立作答':x.stage==='compare'?'模拟比较回应':'模拟复听回应';
+ return `<div class="voice"><div class="voiceHead">${label}<label class="selectWrap"><select data-response aria-label="切换${label}">${list.map(([name],i)=>`<option value="${i}" ${i===k?'selected':''}>${name}</option>`).join('')}</select>${icon('next',14)}</label></div><p><span>${esc(list[k]?.[1]||sample)}</span></p></div>`
+}
+document.addEventListener('change',e=>{
+ if(!e.target.matches('[data-response]')||mode!=='teach'||!guided()||project)return;
+ haltAuto();const x=trail();x.replyCase=+e.target.value;
+ reshow(false);$('[data-response]')?.focus({preventScroll:true})
+});
+function nextDifficulty(x){
+ const last=x.changes.at(-1);
+ if(last?.suggestion)return last.suggestion;
+ if(last?.stage==='compare')return x.i===1?'parallel':'sound';
+ if(x.lastNeed==='place')return x.i===1?'parallel':'sound';
+ if(x.lastNeed==='sound')return 'explain';
+ if(x.lastNeed==='personal')return x.changes.some(t=>t.stage==='compare')?'place':'vague';
+ if(x.i===1&&x.lastNeed==='parallel')return 'explain';
+ return 'ready'
+}
+function recentEvidence(x){
+ return x.observationForCue&&x.observed?x.observed:lastAnswer(x)
+}
+function feedbackSource(x){
+ if(x.observationForCue&&x.observed)return '声音观察';
+ return x.changes.length?'复听回应':'初听回答'
+}
+function repeatedNeed(x){
+ return x.changes?.at(-1)?.need===x.lastNeed
+}
+function anotherCue(x){
+ if(!repeatedNeed(x))return '';
+ return {place:'把录音停在你想说的那一处，暂时不用解释。',sound:'轻轻哼出你选的那一句，哪一个音最值得再听？',parallel:'两段各挑一句，跟着伴奏轻轻敲一敲。你是怎样敲的？',explain:x.i===1?'选一处你听清的伴奏，结合资料说说它在表演中起什么作用。':'把你听到的那处变化哼出来。你会用什么词形容这里的心情？'}[x.lastNeed]||''
+}
+
+
 function scripted(x){
  const c=cases[x.i];
- if(x.stage==='observe')return '甲的节奏一组一组接着来，乙唱到句尾时还有拨弦声。';
- if(x.stage==='compare')return x.group||x.fallback?c.plainReply:x.i?c.comparisons[x.variant===1?1:0]:{tempo:'钢琴短句也有点欢快。原作开头同一句，我觉得乙更赶。',fade:'钢琴主题回来时，声音有强弱变化。原作我想说的是乙开头那一句。',touch:'钢琴有的音短，有的连着。唱到原作开头那一句，我听出了不一样的欢快。'}[x.axis];
+ if(x.stage==='observe')return '我听的是伴奏。甲的节奏一组一组接着来，乙唱到句尾时还有拨弦声。';
+ if(x.stage==='compare')return x.group||x.fallback?(!x.i?'跟着开头同一句打拍，我觉得乙更赶。':c.plainReply):x.i?c.comparisons[x.variant===1?1:0]:{tempo:'钢琴短句也有点欢快。原作开头同一句，我觉得乙更赶。',fade:'钢琴主题回来时，声音有强弱变化。原作我想说的是乙开头那一句。',touch:'钢琴有的音短，有的连着。唱到原作开头那一句，我听出了不一样的欢快。'}[x.axis];
  if(x.stage==='revise'){
-  if(x.lastNeed==='personal')return '两段音乐听来都欢快。';
+  if(x.lastNeed==='personal')return x.changes.some(t=>t.stage==='compare')?'我觉得音乐本身听来欢快，还没找到具体是哪一句。':'两段音乐听来都欢快。';
   if(x.lastNeed==='place')return c.loc;
+  if(x.i===0&&x.lastNeed==='sound')return '我跟着开头同一句打拍，乙的拍点挨得更紧。';
+  if(x.i===1&&x.lastNeed==='parallel')return '我听的是伴奏。甲有一组节奏反复出现，乙的拨弦跟着唱句停连。我不懂这跟表演有什么关系。';
   if(x.i===2&&x.lastNeed==='sound')return '我听到乙的最后一个字好像拖得久一点。';
   if(x.i===1)return '我仍觉得都欢快。听节奏怎样接续，甲的节奏反复，像接着做舞步。乙的拨弦跟着唱句停连，让我听清歌声。';
   return c.revised
@@ -3226,13 +3281,16 @@ function timeCheck(x){
 function beginSupport(x){
  x.cycle++;x.lastNeed=x.need;
  x.aim=x.need==='redo'?x.reason||'调整材料':ways[x.need];
- x.fb=timeCheck(x);x.fallback=false;x.raw='';x.question='';x.candidate=null;x.material='';x.observed='';
+ x.fb=timeCheck(x);x.fallback=false;x.raw='';x.question='';x.candidate=null;x.material='';x.observationForCue=false;if(!x.fb)x.observed='';
  if(!x.fb){x.ai=null;x.styleCard='';x.custom=false;x.axis=x.lastNeed==='flat'?'fade':'tempo'}
  x.intent=planFor(x,x.fb);
  if(x.lastNeed==='redo'&&!x.group)x.intent+=' 上次需要调整的地方为“'+x.aim+'”。';
  if(!x.fb&&!x.group&&x.i===0&&x.lastNeed==='flat')x.intent='请根据学生对音乐的描述写一段能哼唱的钢琴主题。用重复和变化帮助学生发现表达上的细节，再回到原作核对。';
  if(!x.fb&&!x.group&&x.i===0&&x.lastNeed==='vague'&&!x.first.includes('欢快'))x.intent='从学生描述中提取情感词，写一段可能符合这一描述的短旋律。让主题回返，再回原作找依据。';
  x.fact=x.fact||'';x.failure='';
+ if(x.i===1&&x.fb&&x.lastNeed==='explain'&&!x.readFacts){
+  x.observationForCue=true;return enter(x,'observe')
+ }
  enter(x,x.fb?'cue':'prepare')
 }
 function candidate(x,kind){
@@ -3246,7 +3304,7 @@ function candidate(x,kind){
 }
 function register(x,r){
  r.round=x.cycle;r.step=x.fb?'再听提示':'比较材料';r.when=r.when||new Date().toISOString();
- r.evidence=x.fact;r.student=lastAnswer(x);r.requirement=x.intent;
+ r.evidence=x.fact;r.student=recentEvidence(x);r.basis=feedbackSource(x);r.requirement=x.intent;
  x.candidates.push(r);x.candidate=r;x.question=r.edit?.question||r.question;x.checks=[];x.reason='';x.checked=false;
  if(!x.fb){x.ai=r.bars?r:null;x.material=r.model;x.styleCard=x.i===1?commonFacts:''}
  remember(x,r.step+'原稿',r.question,{source:r.model});
@@ -3260,7 +3318,8 @@ async function cloud(x){
  if(!x.intent.trim())return msg('先说明要解决哪一个困难。');
  if(x.i===1&&!x.fact.trim())return msg('请先核听两段，填入核实过的声音依据。');
  const data={lesson:x.i,kind:['name','flat','explain','sound'].includes(x.lastNeed)?1:0,phase:x.fb?4:1,first:x.first,feeling:x.personal,focus:x.lastNeed,intent:x.intent,evidence:x.fact,axis:x.axis,usedPair:!!x.ai?.bars,
- ...(x.fb?{gap:x.lastNeed==='place'?0:1,question:x.lastPrompt||outline[x.i].goal,reply:lastAnswer(x)}:{reply:lastAnswer(x)})};
+ reply:recentEvidence(x),basis:feedbackSource(x),factsShown:!!x.readFacts,
+ ...(x.fb?{gap:x.lastNeed==='place'?0:1,question:x.observationForCue?questionFor({...x,stage:'observe'}):x.lastPrompt||outline[x.i].goal}:{})};
  const status=$('#net'),ctrl=pendingAI=new AbortController(),start=performance.now(),limit=+x.deadline>0?Math.min(+x.deadline,40):40;
  let timeout=false;const timer=setTimeout(()=>{timeout=true;ctrl.abort()},limit*1000);
  const tick=setInterval(()=>status.textContent='正在生成 · '+Math.ceil((performance.now()-start)/1000)+' 秒',400);
@@ -3270,7 +3329,16 @@ async function cloud(x){
  try{
   const resp=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json','X-Teacher':'1'},body:JSON.stringify(data),signal:ctrl.signal});
   const r=await resp.json();if(!resp.ok)throw Error(r.error||'生成失败');
-  r.edit=checkDraft(x.i,{first:x.first,comparison:lastAnswer(x),kind:data.kind,gap:data.gap,ai:x.ai},r,x.fb);
+  r.edit=checkDraft(x.i,{first:x.first,comparison:recentEvidence(x),kind:data.kind,gap:data.gap,ai:x.ai},r,x.fb);
+  if(x.fb){
+   const q=r.edit.question||r.question;
+   const wrong=x.lastNeed==='place'&&(!/举手|举一下手|暂停|指[一出]|停在|停下|示意/.test(q)||/为什么|说明|联系|怎样|情感/.test(q))||
+    x.lastNeed==='sound'&&/感觉|感情|情绪|情感|说明|判断/.test(q)||
+    x.lastNeed==='parallel'&&(!/两|甲|乙|各|分别/.test(q)||/舞蹈|舞步|表演|资料|民族|歌舞|弹唱/.test(q))||
+    x.i===1&&(!x.readFacts&&/舞蹈|表演|资料|民族|歌舞|弹唱|舞步/.test(q)||x.lastNeed==='explain'&&!/舞|表演|资料|演唱|歌唱|弹唱/.test(q))||
+    q===x.lastPrompt||!q||/你说[“「]([^”」]+)[”」]/.test(q)&&!recentEvidence(x).includes(q.match(/你说[“「]([^”」]+)[”」]/)[1]);
+   if(wrong){r.edit.issue='原问与本轮困难不符或重复了上一问。请核对替代提示。';r.edit.question=giveCue(x)}
+  }
   if(x.fb&&(!r.edit.question&&r.edit.issue||r.edit.question?.includes('undefined')||(!x.ai&&/钢琴/.test(r.question))))r.edit={issue:'请按本轮学生实际听到的材料追问。',question:giveCue(x)};
   if(x.fb&&x.lastNeed==='parallel'&&!/两|甲|乙|同一/.test(r.question))r.edit={issue:'按同一方面比较两段原声。',question:giveCue(x)};
   if(r.bars){const t=performance.now();r.arrangement='piano-3';const score=pianoScore(r);r.harmony=score.symbols;r.line=score.melody;await playPair(r);r.renderMs=Math.round(performance.now()-t)}
@@ -3298,6 +3366,7 @@ function selectF(x,k,label,map){
  return `<label class="writing">${label}<select data-field="${k}">${Object.entries(map).map(([key,l])=>`<option value="${key}" ${x[k]===key?'selected':''}>${esc(l)}</option>`).join('')}</select></label>`
 }
 function expect(x,question,sample,placeholder=''){
+ if(guided()&&x.stage!=='observe')return responseExample(x,sample);
  return guided()?noteBox(question+' · 模拟',sample):inputF(x,'answer',question,placeholder)+(isSolo(x)?'':fbutton('fill','填入虚构回答','link'))
 }
 function series(x){
@@ -3343,7 +3412,7 @@ function prep(x){
  const sub=fix?'一条再听提示':x.i?'比较问题和资料卡':'比较片段和问题';
  const actual=live(x)&&!world;
  return `<h2>${fix?'只补眼前缺的一步':world?'从教材选取比较任务':x.i?'把学生疑问变成比较任务':'把学生的描述转成音乐要求'}</h2>
- ${noteBox('当前回答',lastAnswer(x))}
+ ${noteBox('当前回答',recentEvidence(x))}
  <p>${esc(ways[x.lastNeed])}</p>
  ${!world&&!fix&&!x.i?selectF(x,'axis','教师选定辅助比较的要素',axes):''}
  ${guided()?noteBox(world?'教师安排':'给 AI 的要求 · 课前示例',x.intent):inputF(x,'intent',world?'教师安排':'教师拟定的生成要求')}
@@ -3353,12 +3422,12 @@ function prep(x){
  ${!world&&!actual?`<p class="fine">AI 的任务是依据回应拟出${sub}。当前展示课前样例，可改写或弃用，不会实时调用模型。</p>`:''}
  ${!guided()&&!fix&&!world?`<details class="fold"><summary>选入其他已核实的候选</summary>${!x.i?`<label class="file">本机音频<input type="file" accept="audio/*" id="extraFile"></label><span id="extraInfo">${x.custom?'已选入，刷新需重新选择':''}</span>`:''}${inputF(x,'raw','候选问题原稿')}${inputF(x,'source','工具与版本')}${fbutton('external','带去审核','sec')}</details>`:''}
  ${fix&&!world?fbutton('direct','改由教师直接追问','link'):''}
- ${!fix&&!world?fbutton('backup','改用教材备用任务','link'):''}`
+ ${!fix&&!world?fbutton('backup','改用教材备用任务','link'):''}${fbutton('reconsider','重新判断困难','link')}`
 }
 function confirmChecks(x){
  const list=x.fb?['针对最近一次回答的遗漏，保留学生原意','只给一个听辨动作，不代答、不预设方向']:x.group?plainChecks:x.i===1?cases[1].checks:
  [x.custom?'对照生成要求逐项核听，登记实际差异':'对照生成要求核听主题、重复、变化和衔接','候选与原作多处不同，只比较整体听感','涉及单个要素时已核对其余条件可比，回原作另找依据'];
- return `<div class="auditList">${list.map((t,i)=>`<label><input type="checkbox" data-verify="${i}" ${x.checks[i]||guided()?'checked':''}>${esc(t)}</label>`).join('')}</div>`
+ return `<div class="auditList">${list.map((t,i)=>`<label><input type="checkbox" data-verify="${i}" ${(x.checks[i]??guided())?'checked':''}>${esc(t)}</label>`).join('')}</div>`
 }
 function audit(x){
  const r=x.candidate,c=cases[x.i];
@@ -3367,19 +3436,19 @@ function audit(x){
  const reason=x.fb?ways[x.lastNeed]:x.group?'原作与基础资料一致，正常组织比较和反馈。':x.i?'保留表演背景，先听后读，拿掉暗示答案的文字。':'保留原作与候选的整体比较。验证单项变化时，另听两版同谱演奏。';
  return `<h2>${x.fb?'教师核对再听提示':'核听材料，决定怎样用'}</h2>
  <p class="fine">${esc(r.model)}${r.elapsed!=null?' · 接口 '+r.elapsed+' 秒':''}</p>
- ${x.fb?noteBox('学生刚才说',lastAnswer(x)):''}
+ ${x.fb?noteBox('学生刚才说',recentEvidence(x)):''}
  ${r.bars?`<p>钢琴对照选用${esc(axisLabel[r.axis])}。主题由模型拟写，网页完成编配与演奏。原作和钢琴的差异只能作整体比较。</p>${sheet(r)}`:''}
  ${fact?`<details class="fold" open><summary>核对两班共同事实</summary>${r.card?noteBox('候选卡原稿',r.card):''}${noteBox('两班核定的资料',commonFacts)}<p class="fine">核对教材第 50、51 页。只向学生呈现核定内容，核对不符请改用教材。</p></details>`:''}
  ${isAI?`<details class="fold"><summary>对照输入与候选原稿</summary>${noteBox('生成要求',r.prompt)}${noteBox('候选原问',r.question)}${noteBox('生成依据',r.reason)}${r.edit?.issue?noteBox('本机校对建议',r.edit.issue):''}${r.edit?.cardIssue?noteBox('资料核查',r.edit.cardIssue):''}${fbutton('revert','恢复原问','link')}</details>`:''}
  ${inputF(x,'question',x.fb?'教师核定的提示':'课堂提问 · 可以改写')}
  ${confirmChecks(x)}
  ${guided()?noteBox('取舍示例',reason):inputF(x,'reason','审核或弃用依据','具体说明是否符合刚才的要求')}
- <div class="line">${!x.fb?fbutton('backup','弃用，改听原作','link'):fbutton('direct','由教师重新拟问','link')}${isAI?fbutton('redo','更改要求再试','link'):''}</div>`
+ <div class="line">${!x.fb?fbutton('backup','弃用，改听原作','link'):fbutton('direct','由教师重新拟问','link')}${isAI?fbutton('redo','更改要求再试','link'):''}${fbutton('reconsider','重新判断困难','link')}</div>`
 }
 function questionFor(x){
  if(x.stage==='hear')return outline[x.i].goal;
- if(x.stage==='observe')return '先听一首歌里的节奏或伴奏，再去另一首里听一听。两首歌里各有哪一句让你印象最深？';
- if(x.stage==='solo')return x.i===1?'这两段新录音听起来有什么不同？两段里各找一句，说说你是怎么听出来的。':outline[x.i].transfer;
+ if(x.stage==='observe')return '选节奏或伴奏来听。甲乙各找一句，分别说说你听到了什么。';
+ if(x.stage==='solo')return x.i===1?'两段里各找一句。你听出了哪些相同或不同的地方？':outline[x.i].transfer;
  if(x.stage==='explain')return '读完资料，再听刚才选的两句。你听到的声音和资料里介绍的表演有什么联系？';
  return x.lastPrompt
 }
@@ -3394,7 +3463,8 @@ function practice(x){
  return `<h2>${esc(q)}</h2>${card?noteBox('作品资料',card):''}
  ${x.stage==='compare'&&!x.i&&x.ai?.bars&&!x.fallback?'<p>先听教材甲，再听钢琴 A。刚才那个词能形容这两段吗？听回甲、乙，补充你对原作的判断。钢琴 A、B 可辅助核对单一要素。</p>':''}
  ${x.stage==='compare'&&x.observed?noteBox('读资料前的观察',x.observed):''}
- ${x.stage==='revise'?noteBox('追问前的回答',lastAnswer(x)):''}
+ ${x.stage==='revise'?noteBox('追问前的回答',recentEvidence(x)):''}
+ ${x.stage==='explain'&&x.preSolo?noteBox('读资料前的记录',x.preSolo):''}
  ${alone?'<p class="fine">已撤去教学提示。独立完成后揭示曲目。本次为课堂练习，不计入前后测。</p>':''}
  ${expect(x,alone?(x.i===1&&x.stage==='solo'?'资料前的声音观察':'独立回答'):x.stage==='revise'?'复听后的修订':'学生回应',scripted(x),'保留具体位置、听到的声音和自己的解释')}
  ${!alone&&!guided()?fbutton('marktime','插入当前播放位置','link'):''}`
@@ -3433,14 +3503,16 @@ function currentPane(x){
 function nextName(x){
  switch(x.stage){
  case 'hear':return guided()?'查看教师判断':'判断下一步';
- case 'choose':case 'assess':return ['time','ready'].includes(x.need)?'独立换曲':!x.need?'确认判断':timeCheck(x)?(x.group||x.need==='personal'?'教师准备追问':'拟定 AI 追问要求'):x.group?'选教材任务':x.i===1?'准备 AI 比较问题':'准备 AI 旋律';
+ case 'choose':case 'assess':
+  if(x.i===1&&x.need==='explain'&&!x.readFacts)return '先记录声音观察';
+  return x.need==='time'?'保留困难，独立换曲':x.need==='ready'?'撤去提示，独立换曲':!x.need?'确认判断':timeCheck(x)?(x.group||x.need==='personal'?'教师准备追问':'拟定 AI 追问要求'):x.group?'选教材任务':x.i===1?'准备 AI 比较问题':'准备 AI 旋律';
  case 'prepare':return x.group?'核对教材任务':x.i===1?'查看样例问题':'试听样例旋律';
  case 'audit':return '核定，组织比较';
  case 'cue':return !x.candidate?(relyOnTeacher(x)?'查看教师追问':'查看课前提示'):'采用提示，复听原作';
- case 'observe':return '保留观察，读资料';
+ case 'observe':return x.observationForCue?'保留观察，准备追问':'保留观察，读资料';
  case 'compare':case 'revise':return '依据回应再判断';
- case 'solo':return x.i===1?'保留观察，打开资料':'对照三次表达';
- case 'explain':return '对照三次表达';
+ case 'solo':return x.i===1?'保留观察，打开资料':'回看学习过程';
+ case 'explain':return '回看学习过程';
  case 'finish':return ['演练策略二','策略三专项练习','演练策略一'][x.i]
  }
 }
@@ -3524,6 +3596,7 @@ function approved(x,backup=false){
  }
  if(!guided()&&!x.reason.trim()&&!backup)return msg('请记录取舍依据。');
  const why=backup?x.reason||x.failure||'改用教材原声与教师提示':x.reason||ways[x.lastNeed];
+ if(r){r.review={decision:backup?'弃用':x.question===r.question?'采用':'改写',why,checks:$$('[data-verify]').map(c=>c.checked),final:backup?'':x.question}}
  if(x.fb){
   x.lastPrompt=x.question;
   remember(x,'教师核定反馈',x.question,{why,source:r.model,original:r.question,request:x.intent});
@@ -3543,7 +3616,7 @@ function proceed(x){
   Object.defineProperty(x,'_before',{value:JSON.parse(JSON.stringify(x)),configurable:true})
  }
  const st=x.stage,c=cases[x.i];
- if(!guided()&&['hear','audit','observe','compare','revise','solo'].includes(st)&&series(x).some(id=>!x.heard[x.seq+'-'+id]))return msg('请先播放本步的每段音频。');
+ if(!guided()&&['hear','audit','observe','compare','revise','solo','explain'].includes(st)&&series(x).some(id=>!x.heard[x.seq+'-'+id]))return msg('请先播放本步的每段音频。');
  if(st==='hear'){
   if(!firstChecks(x))return msg('请保留一份虚构初答。');
   remember(x,'初听原话',x.first);return enter(x,'choose')
@@ -3555,19 +3628,20 @@ function proceed(x){
  }
  if(st==='audit'||st==='cue')return approved(x);
  if(st==='finish'){teacher=(teacher+1)%3;if(guided()){delete guides[lessonKey()];delete undoExamples[lessonKey()]} return reshow()}
- const reply=guided()?scripted(x):x.answer.trim();
+ const choice=guided()&&st!=='observe'?answerChoices(x)[x.replyCase||0]:null;
+ const reply=guided()?choice?.[1]||scripted(x):x.answer.trim();
  if(!reply)return msg('请先保留本次回答。');
  if(st==='observe'){
   x.observed=reply;x.readFacts=true;remember(x,'资料前的声音观察',reply);remember(x,'两班共同资料',commonFacts);
-  return enter(x,'compare')
+  return enter(x,x.observationForCue?'cue':'compare')
  }
  if(st==='compare'||st==='revise'){
-  x.changes.push({stage:st,round:x.cycle,prompt:x.lastPrompt,reply,type:st==='compare'?'作品比较':'复听修订'});
+  x.changes.push({stage:st,need:x.lastNeed,suggestion:choice?.[2]||"",round:x.cycle,prompt:x.lastPrompt,reply,type:st==='compare'?'作品比较':'复听修订'});
   remember(x,st==='compare'?'比较回应':'复听修订',reply,{prompt:x.lastPrompt});
   return enter(x,'assess')
  }
  if(st==='solo'&&x.i===1){
-  x.preSolo=reply;remember(x,'新材料资料前观察',reply);return enter(x,'explain')
+  x.soloCase=x.replyCase;x.preSolo=reply;remember(x,'新材料资料前观察',reply);return enter(x,'explain')
  }
  x.transfer=reply;remember(x,'独立换曲',reply,{source:c.freshInfo});enter(x,'finish')
 }
@@ -3590,7 +3664,7 @@ function flowRows(o,add){
   if(x.stage==='hear')line('初答草稿',x.first);
   if(x.answer)line('当前草稿',x.answer);
   x.events.forEach(e=>line(e.what,e.value,{'时间UTC':e.when,'教学轮次':e.round,'阶段':stages[e.stage],'依据':e.why,'学生原话或候选原稿':e.original,'生成或选材要求':e.request,'来源':e.source,'课堂提问':e.prompt,'等待毫秒':e.ms}));
-  x.candidates.forEach(r=>line(r.step,r.question,{'教学轮次':r.round,'版本':r.returnedModel||r.model,'时间UTC':r.when,'原始主题':r.originalBars?.join(' | '),'演奏主题':r.bars?.join(' | '),'演奏参数':axisLabel[r.axis],'网页编配':r.arrangement,'和声':r.harmony?.join(' | '),'候选卡':r.card,'生成时的回应':r.student,'核听记录':r.evidence,'本轮要求':r.requirement,'提示词':r.prompt,'校对建议':r.edit?.question,'接口秒':r.elapsed,'准备毫秒':r.readyMs,'渲染毫秒':r.renderMs,'总 tokens':r.tokens}));
+  x.candidates.forEach(r=>line(r.step,r.question,{'教学轮次':r.round,'版本':r.returnedModel||r.model,'时间UTC':r.when,'原始主题':r.originalBars?.join(' | '),'演奏主题':r.bars?.join(' | '),'演奏参数':axisLabel[r.axis],'网页编配':r.arrangement,'和声':r.harmony?.join(' | '),'候选卡':r.card,'回应阶段':r.basis,'生成时的回应':r.student,'教师取舍':r.review?.decision,'取舍原因':r.review?.why,'核定问法':r.review?.final,'核听记录':r.evidence,'本轮要求':r.requirement,'提示词':r.prompt,'校对建议':r.edit?.question,'接口秒':r.elapsed,'准备毫秒':r.readyMs,'渲染毫秒':r.renderMs,'总 tokens':r.tokens}));
   line('课堂观察',x.note,{'实际聆听秒':(x.listenMs/1000).toFixed(2),'互动秒':x.interaction,'审核秒':x.review,'选材秒':x.pick,'中断秒':x.interrupt,'主动复听次数':x.requests,'其他等待秒':x.wait,'等待上限秒':x.deadline,'播放次数':Object.values(x.plays).reduce((a,b)=>a+b,0),'未解决困难':x.unresolved});
  }
 }
@@ -3628,7 +3702,7 @@ async function autoTour(){
    if(st==='finish')break;
    if(matchMedia('(max-width:880px)').matches)$('.book')?.scrollIntoView({block:'start'});
    const b=$('[data-f="auto"]');if(b)b.innerHTML=pauseIcon+'停止';
-   if(['hear','observe','compare','revise','solo'].includes(st))await seriesPlay(x,++concert,true);
+   if(['hear','audit','observe','compare','revise','solo','explain'].includes(st))await seriesPlay(x,++concert,true);
    if(key!==autoToken)return;
    await new Promise(r=>{autoTimer=setTimeout(r,['hear','compare','revise','solo','observe'].includes(st)?2300:6500)});
    if(key!==autoToken)return;
@@ -3646,7 +3720,7 @@ document.addEventListener('input',e=>{
  haltAuto();
  const x=trail();
  x[k]=el.value.replace(/sk-[a-z0-9_-]{12,}/ig,'');
- if(k==='question'){x.checks=[];$$('[data-verify]').forEach(c=>c.checked=false)}
+ if(k==='question'){x.checks=$$('[data-verify]').map(()=>false);$$('[data-verify]').forEach(c=>c.checked=false)}
  if(k==='axis')x.intent= $('#workspace [data-field="intent"]')?.value||x.intent
 });
 document.addEventListener('change',e=>{
@@ -3693,11 +3767,23 @@ function lessonAction(b,d){
   $('[data-f="next"]').innerHTML=nextName(x)+icon('next',16);if(!guided())persist();return true
  }
  if(f==='live'){if(stale){msg('请刷新后继续。');return true}cloud(x);return true}
+ if(['direct','redo','reconsider'].includes(f)&&x.candidate){
+  const why=x.reason||({direct:'教师另拟追问',redo:'调整要求后重拟',reconsider:'回到学生回答重新判断'})[f];
+  x.candidate.review={decision:'弃用',why,checks:$$('[data-verify]').map(c=>c.checked)};
+  remember(x,'弃用候选',x.question,{original:x.candidate.question,source:x.candidate.model,why})
+ }
+ if(f==='reconsider'){
+  if(x.observationForCue&&x.observed){
+   x.changes.push({stage:'observe',need:x.lastNeed,round:x.cycle,prompt:questionFor({...x,stage:'observe'}),reply:x.observed,type:'资料前观察',suggestion:'explain'})
+  }
+  x.observationForCue=false;x.candidate=null;x.question='';x.need='';x.fb=false;
+  enter(x,x.changes.length?'assess':'choose');return true
+ }
  if(f==='direct'){
   x.candidate=null;register(x,candidate(x,'教师拟问'));return true
  }
  if(f==='redo'){remember(x,'重拟要求',x.reason||x.question);x.candidate=null;enter(x,x.fb?'cue':'prepare');return true}
- if(f==='revert'){x.question=x.candidate.question;x.checks=[];reshow(false);return true}
+ if(f==='revert'){x.question=x.candidate.question;x.checks=$$('[data-verify]').map(()=>false);reshow(false);return true}
  if(f==='backup'){
   if(!guided()&&!x.reason.trim()&&!x.failure){
    const answer=prompt('为什么换用备用任务？请写明具体原因。');if(!answer?.trim())return true;
